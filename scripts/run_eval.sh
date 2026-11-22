@@ -32,7 +32,7 @@ case "$WHICH" in
 esac
 
 OFFLINE_ENV="env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1"
-if [ "$WHICH" = "gptoss-120b" ]; then OFFLINE_ENV="env HF_DATASETS_OFFLINE=1"; fi   # model side online for its GPU code lookup
+# gpt-oss GPU kernel (kernels-community/gpt-oss-triton-kernels, branch v1) is pre-cached at a pinned commit: all models run fully offline
 
 if [ -n "$LIMIT" ]; then
   OUT=results/raw/smoke/$WHICH/$MODE$SUFFIX
@@ -78,7 +78,7 @@ lm_eval \
   $INCLUDE_FLAG \
   --output_path "$OUT"
 
-pip freeze | grep -iE "^(lm.eval|transformers|torch|accelerate)==" > "$OUT/versions.txt" || true
+pip freeze | grep -iE "^(lm.eval|transformers|torch|accelerate|kernels)==" > "$OUT/versions.txt" || true
 if [ -n "$RETRIEVER" ]; then
   echo "retrieval_file=$AFRIMMLU_RAG_FILE sha256=$(sha256sum "$AFRIMMLU_RAG_FILE" | cut -c1-16) k=$RAG_K skip=$RAG_SKIP_SUBJECTS" >> "$OUT/versions.txt"
 fi
@@ -89,6 +89,7 @@ fi
 ARCHIVE=/local/scratch/$USER/archive/$OUT  # second copy outside the repo, safe from re-clones and git clean
 mkdir -p "$ARCHIVE" && cp "$OUT"/*/samples_*.jsonl.gz "$ARCHIVE"/
 echo "git_commit=$(git rev-parse HEAD)" >> "$OUT/versions.txt"
+case "$WHICH" in gptoss-*) echo "gpt_oss_kernel=kernels-community/gpt-oss-triton-kernels@$(cat "${HF_HOME:-$HOME/.cache/huggingface}/hub/models--kernels-community--gpt-oss-triton-kernels/refs/v1" 2>/dev/null || echo MISSING)" >> "$OUT/versions.txt" ;; esac
 python analysis/summarize_baseline.py "$OUT" | tee "$OUT/summary.txt"
 exit
 }
