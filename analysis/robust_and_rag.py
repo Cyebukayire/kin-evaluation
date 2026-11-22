@@ -13,6 +13,8 @@ Writes to results/analysis/ (AfriMMLU text only; safe to commit):
   robust_lost_in_kin_cases.csv those questions (Kinyarwanda and English text)
   rag_flips.csv                per retrieval run and prompt: no-retrieval vs retrieval, flips, McNemar p
   rag_flips_by_subject.csv     per retrieval run and subject: mean accuracy over the 5 prompts, both ways
+  rag_retriever_compare.csv    retriever vs retriever at the same setting (e.g. KinyaColBERT vs BM25, k=3):
+                               per prompt and pooled, flips and McNemar p
 Writes to results/retrieval/analysis/ (gitignored: contains retrieved KINNEWS text):
   rag_flip_cases_<run>.csv     robust hurts and helps, with the passages that were in the prompt
 
@@ -236,6 +238,41 @@ def rag_flips(runs, rag) -> None:
     write_csv("rag_flips_by_subject.csv", by_subject)
 
 
+def retriever_compare(rag) -> None:
+    """Same model, language, k and skipped subjects; different retriever. Paired on the same questions."""
+    groups = defaultdict(dict)
+    for (setting, model, lang), prompts in rag.items():
+        retriever, rest = setting.split("-k", 1)
+        groups[(f"k{rest}", model, lang)][retriever] = prompts
+    rows = []
+    for (rest, model, lang), by_ret in sorted(groups.items()):
+        names = sorted(by_ret)
+        for i, a in enumerate(names):
+            for b_name in names[i + 1:]:
+                A, B = by_ret[a], by_ret[b_name]
+                n = check_complete(f"{a}-{rest}", A)
+                check_complete(f"{b_name}-{rest}", B, n)
+                assert all(A[1][j]["question"] == B[1][j]["question"] for j in range(n)), "questions not aligned"
+                pair = f"{b_name} vs {a}"
+                for p in list(range(1, 6)) + ["all (pooled)"]:
+                    ps = range(1, 6) if p == "all (pooled)" else [p]
+                    only_a = sum(A[q][j]["correct"] and not B[q][j]["correct"] for q in ps for j in range(n))
+                    only_b = sum(B[q][j]["correct"] and not A[q][j]["correct"] for q in ps for j in range(n))
+                    tot = len(ps) * n
+                    rows.append({"setting": rest, "model": model, "lang": lang, "comparison": pair, "prompt": p,
+                                 "n": tot, f"acc_first": round(100 * sum(A[q][j]["correct"] for q in ps for j in range(n)) / tot, 1),
+                                 f"acc_second": round(100 * sum(B[q][j]["correct"] for q in ps for j in range(n)) / tot, 1),
+                                 "right_only_first": only_a, "right_only_second": only_b,
+                                 "mcnemar_p": round(mcnemar_p(only_a, only_b), 4)})
+    for r in rows:  # name the columns' retrievers in a note column, so the CSV reads on its own
+        first, second = r["comparison"].split(" vs ")[1], r["comparison"].split(" vs ")[0]
+        r["first"], r["second"] = first, second
+    if rows:
+        write_csv("rag_retriever_compare.csv", rows)
+    else:
+        print("rag_retriever_compare.csv: only one retriever found, nothing to compare")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", required=True, help="models with complete sample logs")
@@ -243,8 +280,11 @@ def main() -> None:
     runs = load_runs(args.models)
     robust_wins(runs, args.models)
     robust_lost_in_kin(runs, args.models)
-    rag_flips(runs, load_rag_runs())
+    rag = load_rag_runs()
+    rag_flips(runs, rag)
+    retriever_compare(rag)
 
 
 if __name__ == "__main__":
     main()
+    

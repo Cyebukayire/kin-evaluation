@@ -4,45 +4,45 @@
       "name": "afrimmlu_direct_kin_prompt_1",
       "alias": "afrimmlu_direct_kin_prompt_1",
       "sample_len": 500,
-      "acc,none": 0.244,
-      "acc_stderr,none": 0.019226734893614636,
-      "f1,none": 0.2425366046972039,
+      "acc,none": 0.4,
+      "acc_stderr,none": 0.02193084412072858,
+      "f1,none": 0.3976680202564297,
       "f1_stderr,none": "N/A"
     },
     "afrimmlu_direct_kin_prompt_2": {
       "name": "afrimmlu_direct_kin_prompt_2",
       "alias": "afrimmlu_direct_kin_prompt_2",
       "sample_len": 500,
-      "acc,none": 0.248,
-      "acc_stderr,none": 0.019332342821239124,
-      "f1,none": 0.24451340865250626,
+      "acc,none": 0.368,
+      "acc_stderr,none": 0.021588982568353548,
+      "f1,none": 0.36700255404292426,
       "f1_stderr,none": "N/A"
     },
     "afrimmlu_direct_kin_prompt_3": {
       "name": "afrimmlu_direct_kin_prompt_3",
       "alias": "afrimmlu_direct_kin_prompt_3",
       "sample_len": 500,
-      "acc,none": 0.262,
-      "acc_stderr,none": 0.019684688820194637,
-      "f1,none": 0.25943780822607626,
+      "acc,none": 0.374,
+      "acc_stderr,none": 0.021660710347204473,
+      "f1,none": 0.37431169096371836,
       "f1_stderr,none": "N/A"
     },
     "afrimmlu_direct_kin_prompt_4": {
       "name": "afrimmlu_direct_kin_prompt_4",
       "alias": "afrimmlu_direct_kin_prompt_4",
       "sample_len": 500,
-      "acc,none": 0.252,
-      "acc_stderr,none": 0.019435727282249564,
-      "f1,none": 0.2466580005311812,
+      "acc,none": 0.384,
+      "acc_stderr,none": 0.021772369465547118,
+      "f1,none": 0.38490650336520893,
       "f1_stderr,none": "N/A"
     },
     "afrimmlu_direct_kin_prompt_5": {
       "name": "afrimmlu_direct_kin_prompt_5",
       "alias": "afrimmlu_direct_kin_prompt_5",
       "sample_len": 500,
-      "acc,none": 0.262,
-      "acc_stderr,none": 0.019684688820194637,
-      "f1,none": 0.2591922338791202,
+      "acc,none": 0.42,
+      "acc_stderr,none": 0.02209471322976179,
+      "f1,none": 0.41831386007706145,
       "f1_stderr,none": "N/A"
     },
     "afrimgsm_kin_prompt_1": {
@@ -51,17 +51,17 @@
       "sample_len": 250,
       "exact_match,remove_whitespace": 0.0,
       "exact_match_stderr,remove_whitespace": 0.0,
-      "exact_match,flexible-extract": 0.068,
-      "exact_match_stderr,flexible-extract": 0.015953748410747023
+      "exact_match,flexible-extract": 0.404,
+      "exact_match_stderr,flexible-extract": 0.031096688184825295
     },
     "afrimgsm_kin_prompt_2": {
       "name": "afrimgsm_kin_prompt_2",
       "alias": "afrimgsm_kin_prompt_2",
       "sample_len": 250,
-      "exact_match,remove_whitespace": 0.0,
-      "exact_match_stderr,remove_whitespace": 0.0,
-      "exact_match,flexible-extract": 0.072,
-      "exact_match_stderr,flexible-extract": 0.016381005750490105
+      "exact_match,remove_whitespace": 0.292,
+      "exact_match_stderr,remove_whitespace": 0.02881432040220564,
+      "exact_match,flexible-extract": 0.336,
+      "exact_match_stderr,flexible-extract": 0.029933259094191516
     },
     "afrimgsm_kin_prompt_3": {
       "name": "afrimgsm_kin_prompt_3",
@@ -69,26 +69,26 @@
       "sample_len": 250,
       "exact_match,remove_whitespace": 0.0,
       "exact_match_stderr,remove_whitespace": 0.0,
-      "exact_match,flexible-extract": 0.06,
-      "exact_match_stderr,flexible-extract": 0.015050117079158747
+      "exact_match,flexible-extract": 0.36,
+      "exact_match_stderr,flexible-extract": 0.03041876402517498
     },
     "afrimgsm_kin_prompt_4": {
       "name": "afrimgsm_kin_prompt_4",
       "alias": "afrimgsm_kin_prompt_4",
       "sample_len": 250,
-      "exact_match,remove_whitespace": 0.0,
-      "exact_match_stderr,remove_whitespace": 0.0,
-      "exact_match,flexible-extract": 0.132,
-      "exact_match_stderr,flexible-extract": 0.021450980824038117
+      "exact_match,remove_whitespace": 0.348,
+      "exact_match_stderr,remove_whitespace": 0.030186568464511697,
+      "exact_match,flexible-extract": 0.36,
+      "exact_match_stderr,flexible-extract": 0.030418764025174988
     },
     "afrimgsm_kin_prompt_5": {
       "name": "afrimgsm_kin_prompt_5",
       "alias": "afrimgsm_kin_prompt_5",
       "sample_len": 250,
-      "exact_match,remove_whitespace": 0.0,
-      "exact_match_stderr,remove_whitespace": 0.0,
-      "exact_match,flexible-extract": 0.104,
-      "exact_match_stderr,flexible-extract": 0.019345100974843907
+      "exact_match,remove_whitespace": 0.3,
+      "exact_match_stderr,remove_whitespace": 0.029040893477575856,
+      "exact_match,flexible-extract": 0.356,
+      "exact_match_stderr,flexible-extract": 0.03034368065715321
     }
   },
   "group_subtasks": {},
@@ -166,8 +166,9 @@
       "should_decontaminate": false,
       "metadata": {
         "version": 2.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimgsm/direct/prompt_1/afrimgsm_kin.yaml"
       }
     },
@@ -244,8 +245,9 @@
       "should_decontaminate": false,
       "metadata": {
         "version": 2.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimgsm/direct/prompt_2/afrimgsm_kin.yaml"
       }
     },
@@ -322,8 +324,9 @@
       "should_decontaminate": false,
       "metadata": {
         "version": 2.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimgsm/direct/prompt_3/afrimgsm_kin.yaml"
       }
     },
@@ -400,8 +403,9 @@
       "should_decontaminate": false,
       "metadata": {
         "version": 2.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimgsm/direct/prompt_4/afrimgsm_kin.yaml"
       }
     },
@@ -478,8 +482,9 @@
       "should_decontaminate": false,
       "metadata": {
         "version": 2.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimgsm/direct/prompt_5/afrimgsm_kin.yaml"
       }
     },
@@ -503,8 +508,8 @@
         "process_docs": null,
         "fewshot_indices": null,
         "samples": null,
-        "doc_to_text": "<function doc_to_text at 0x71b13ad63b60>",
-        "doc_to_choice": "<function doc_to_choice at 0x71b13ad63cc0>",
+        "doc_to_text": "<function doc_to_text at 0x7e421faf7b60>",
+        "doc_to_choice": "<function doc_to_choice at 0x7e421faf7cc0>",
         "doc_to_target": "{{['A', 'B', 'C', 'D'].index(answer)}}",
         "gen_prefix": null,
         "fewshot_delimiter": "\n\n",
@@ -543,8 +548,9 @@
       "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
       "metadata": {
         "version": 1.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimmlu/direct/prompt_1/afrimmlu_direct_kin.yaml"
       }
     },
@@ -568,8 +574,8 @@
         "process_docs": null,
         "fewshot_indices": null,
         "samples": null,
-        "doc_to_text": "<function doc_to_text at 0x71b12a5705c0>",
-        "doc_to_choice": "<function doc_to_choice at 0x71b12a570510>",
+        "doc_to_text": "<function doc_to_text at 0x7e420ec4cf60>",
+        "doc_to_choice": "<function doc_to_choice at 0x7e420ec4ceb0>",
         "doc_to_target": "{{['A', 'B', 'C', 'D'].index(answer)}}",
         "gen_prefix": null,
         "fewshot_delimiter": "\n\n",
@@ -608,8 +614,9 @@
       "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
       "metadata": {
         "version": 1.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimmlu/direct/prompt_2/afrimmlu_direct_kin.yaml"
       }
     },
@@ -633,8 +640,8 @@
         "process_docs": null,
         "fewshot_indices": null,
         "samples": null,
-        "doc_to_text": "<function doc_to_text at 0x71b12a571640>",
-        "doc_to_choice": "<function doc_to_choice at 0x71b12a571590>",
+        "doc_to_text": "<function doc_to_text at 0x7e420ec4dfe0>",
+        "doc_to_choice": "<function doc_to_choice at 0x7e420ec4df30>",
         "doc_to_target": "{{['A', 'B', 'C', 'D'].index(answer)}}",
         "gen_prefix": null,
         "fewshot_delimiter": "\n\n",
@@ -673,8 +680,9 @@
       "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
       "metadata": {
         "version": 1.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimmlu/direct/prompt_3/afrimmlu_direct_kin.yaml"
       }
     },
@@ -698,8 +706,8 @@
         "process_docs": null,
         "fewshot_indices": null,
         "samples": null,
-        "doc_to_text": "<function doc_to_text at 0x71b12a5a0eb0>",
-        "doc_to_choice": "<function doc_to_choice at 0x71b12a5a0e00>",
+        "doc_to_text": "<function doc_to_text at 0x7e420e9e9850>",
+        "doc_to_choice": "<function doc_to_choice at 0x7e420e9e97a0>",
         "doc_to_target": "{{['A', 'B', 'C', 'D'].index(answer)}}",
         "gen_prefix": null,
         "fewshot_delimiter": "\n\n",
@@ -738,8 +746,9 @@
       "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
       "metadata": {
         "version": 1.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimmlu/direct/prompt_4/afrimmlu_direct_kin.yaml"
       }
     },
@@ -763,8 +772,8 @@
         "process_docs": null,
         "fewshot_indices": null,
         "samples": null,
-        "doc_to_text": "<function doc_to_text at 0x71b12a5a2c40>",
-        "doc_to_choice": "<function doc_to_choice at 0x71b12a5a3320>",
+        "doc_to_text": "<function doc_to_text at 0x7e420e9eb950>",
+        "doc_to_choice": "<function doc_to_choice at 0x7e420e9eb8a0>",
         "doc_to_target": "{{['A', 'B', 'C', 'D'].index(answer)}}",
         "gen_prefix": null,
         "fewshot_delimiter": "\n\n",
@@ -803,8 +812,9 @@
       "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
       "metadata": {
         "version": 1.0,
-        "pretrained": "openai/gpt-oss-20b",
+        "pretrained": "google/gemma-4-31B-it",
         "dtype": "bfloat16",
+        "add_bos_token": true,
         "config_source": "/local/scratch/pcyebuk/miniconda/envs/kin-eval/lib/python3.15/site-packages/lm_eval/tasks/afrimmlu/direct/prompt_5/afrimmlu_direct_kin.yaml"
       }
     }
@@ -915,16 +925,17 @@
   "config": {
     "model": "hf",
     "model_args": {
-      "pretrained": "openai/gpt-oss-20b",
-      "dtype": "bfloat16"
+      "pretrained": "google/gemma-4-31B-it",
+      "dtype": "bfloat16",
+      "add_bos_token": true
     },
-    "model_num_parameters": 20914757184,
+    "model_num_parameters": 31273086512,
     "model_dtype": "torch.bfloat16",
     "model_revision": "main",
     "model_sha": "",
     "batch_size": "auto",
     "batch_sizes": [
-      64
+      11
     ],
     "device": "cuda:0",
     "use_cache": null,
@@ -936,45 +947,45 @@
     "torch_seed": 1234,
     "fewshot_seed": 1234
   },
-  "git_hash": "1bdd340",
-  "date": 1794394016.521486,
-  "pretty_env_info": "PyTorch version: 2.14.1+cu130\nIs debug build: False\nCUDA used to build PyTorch: 13.0\nROCM used to build PyTorch: N/A\n\nOS: Ubuntu 24.04.4 LTS (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nClang version: Could not collect\nCMake version: Could not collect\nLibc version: glibc-2.39\n\nPython version: 3.15.2 | packaged by Anaconda, Inc. | (main, Oct 28 2026, 14:01:39) [GCC 14.3.0] (64-bit runtime)\nPython platform: Linux-6.8.0-138-generic-x86_64-with-glibc2.39\nIs CUDA available: True\nCUDA runtime version: Could not collect\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: NVIDIA H100 80GB HBM3\nNvidia driver version: 595.71.05\ncuDNN version: Could not collect\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  96\nOn-line CPU(s) list:                     0-95\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Gold 5418Y\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               2\nStepping:                                8\nCPU(s) scaling MHz:                      40%\nCPU max MHz:                             3800.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                4000.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hfi vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               2.3 MiB (48 instances)\nL1i cache:                               1.5 MiB (48 instances)\nL2 cache:                                96 MiB (48 instances)\nL3 cache:                                90 MiB (2 instances)\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-23,48-71\nNUMA node1 CPU(s):                       24-47,72-95\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n\nVersions of relevant libraries:\n[pip3] numpy==2.5.4\n[pip3] nvidia-cublas==13.1.1.3\n[pip3] nvidia-cuda-cupti==13.0.85\n[pip3] nvidia-cuda-nvrtc==13.0.88\n[pip3] nvidia-cuda-runtime==13.0.96\n[pip3] nvidia-cudnn-cu13==9.24.0.43\n[pip3] nvidia-cufft==12.0.0.61\n[pip3] nvidia-curand==10.4.0.35\n[pip3] nvidia-cusolver==12.0.4.66\n[pip3] nvidia-cusparse==12.6.3.3\n[pip3] nvidia-cusparselt-cu13==0.8.1\n[pip3] nvidia-nccl-cu13==2.30.7\n[pip3] nvidia-nvjitlink==13.4.92\n[pip3] nvidia-nvtx==13.0.85\n[pip3] torch==2.14.1+cu130\n[pip3] torchaudio==2.11.1\n[pip3] torchvision==0.29.2\n[pip3] triton==3.9.0\n[conda] numpy                      2.5.4            pypi_0              pypi\n[conda] nvidia-cublas              13.1.1.3         pypi_0              pypi\n[conda] nvidia-cuda-cupti          13.0.85          pypi_0              pypi\n[conda] nvidia-cuda-nvrtc          13.0.88          pypi_0              pypi\n[conda] nvidia-cuda-runtime        13.0.96          pypi_0              pypi\n[conda] nvidia-cudnn-cu13          9.24.0.43        pypi_0              pypi\n[conda] nvidia-cufft               12.0.0.61        pypi_0              pypi\n[conda] nvidia-curand              10.4.0.35        pypi_0              pypi\n[conda] nvidia-cusolver            12.0.4.66        pypi_0              pypi\n[conda] nvidia-cusparse            12.6.3.3         pypi_0              pypi\n[conda] nvidia-cusparselt-cu13     0.8.1            pypi_0              pypi\n[conda] nvidia-nccl-cu13           2.30.7           pypi_0              pypi\n[conda] nvidia-nvjitlink           13.4.92          pypi_0              pypi\n[conda] nvidia-nvtx                13.0.85          pypi_0              pypi\n[conda] torch                      2.14.1+cu130     pypi_0              pypi\n[conda] torchaudio                 2.11.1           pypi_0              pypi\n[conda] torchvision                0.29.2           pypi_0              pypi\n[conda] triton                     3.9.0            pypi_0              pypi",
+  "git_hash": "752313f",
+  "date": 1795378804.4167295,
+  "pretty_env_info": "PyTorch version: 2.14.1+cu130\nIs debug build: False\nCUDA used to build PyTorch: 13.0\nROCM used to build PyTorch: N/A\n\nOS: Ubuntu 24.04.4 LTS (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nClang version: Could not collect\nCMake version: Could not collect\nLibc version: glibc-2.39\n\nPython version: 3.15.2 | packaged by Anaconda, Inc. | (main, Oct 28 2026, 14:01:39) [GCC 14.3.0] (64-bit runtime)\nPython platform: Linux-6.8.0-138-generic-x86_64-with-glibc2.39\nIs CUDA available: True\nCUDA runtime version: Could not collect\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: NVIDIA H100 80GB HBM3\nNvidia driver version: 595.71.05\ncuDNN version: Could not collect\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  96\nOn-line CPU(s) list:                     0-95\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Gold 5418Y\nCPU family:                              6\nModel:                                   143\nThread(s) per core:                      2\nCore(s) per socket:                      24\nSocket(s):                               2\nStepping:                                8\nCPU(s) scaling MHz:                      45%\nCPU max MHz:                             3800.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                4000.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hfi vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               2.3 MiB (48 instances)\nL1i cache:                               1.5 MiB (48 instances)\nL2 cache:                                96 MiB (48 instances)\nL3 cache:                                90 MiB (2 instances)\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-23,48-71\nNUMA node1 CPU(s):                       24-47,72-95\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n\nVersions of relevant libraries:\n[pip3] mypy_extensions==1.2.0\n[pip3] numpy==2.5.4\n[pip3] nvidia-cublas==13.1.1.3\n[pip3] nvidia-cuda-cupti==13.0.85\n[pip3] nvidia-cuda-nvrtc==13.0.88\n[pip3] nvidia-cuda-runtime==13.0.96\n[pip3] nvidia-cudnn-cu13==9.24.0.43\n[pip3] nvidia-cufft==12.0.0.61\n[pip3] nvidia-curand==10.4.0.35\n[pip3] nvidia-cusolver==12.0.4.66\n[pip3] nvidia-cusparse==12.6.3.3\n[pip3] nvidia-cusparselt-cu13==0.8.1\n[pip3] nvidia-nccl-cu13==2.30.7\n[pip3] nvidia-nvjitlink==13.4.92\n[pip3] nvidia-nvtx==13.0.85\n[pip3] torch==2.14.1+cu130\n[pip3] torchaudio==2.11.1\n[pip3] torchvision==0.29.2\n[pip3] triton==3.9.0\n[conda] numpy                      2.5.4            pypi_0              pypi\n[conda] nvidia-cublas              13.1.1.3         pypi_0              pypi\n[conda] nvidia-cuda-cupti          13.0.85          pypi_0              pypi\n[conda] nvidia-cuda-nvrtc          13.0.88          pypi_0              pypi\n[conda] nvidia-cuda-runtime        13.0.96          pypi_0              pypi\n[conda] nvidia-cudnn-cu13          9.24.0.43        pypi_0              pypi\n[conda] nvidia-cufft               12.0.0.61        pypi_0              pypi\n[conda] nvidia-curand              10.4.0.35        pypi_0              pypi\n[conda] nvidia-cusolver            12.0.4.66        pypi_0              pypi\n[conda] nvidia-cusparse            12.6.3.3         pypi_0              pypi\n[conda] nvidia-cusparselt-cu13     0.8.1            pypi_0              pypi\n[conda] nvidia-nccl-cu13           2.30.7           pypi_0              pypi\n[conda] nvidia-nvjitlink           13.4.92          pypi_0              pypi\n[conda] nvidia-nvtx                13.0.85          pypi_0              pypi\n[conda] torch                      2.14.1+cu130     pypi_0              pypi\n[conda] torchaudio                 2.11.1           pypi_0              pypi\n[conda] torchvision                0.29.2           pypi_0              pypi\n[conda] triton                     3.9.0            pypi_0              pypi",
   "transformers_version": "5.22.2",
   "lm_eval_version": "0.4.13",
   "upper_git_hash": null,
   "tokenizer_pad_token": [
-    "<|endoftext|>",
-    "199999"
+    "<pad>",
+    "0"
   ],
   "tokenizer_eos_token": [
-    "<|return|>",
-    "200002"
+    "<eos>",
+    "1"
   ],
   "tokenizer_bos_token": [
-    "<|startoftext|>",
-    "199998"
+    "<bos>",
+    "2"
   ],
-  "eot_token_id": 200002,
-  "max_length": 131072,
+  "eot_token_id": 1,
+  "max_length": 262144,
   "task_hashes": {
-    "afrimmlu_direct_kin_prompt_1": "fd5ec6a4130875ddcb0b3ef5366dc00800b5254e5533d299118cb05fd88a050a",
-    "afrimmlu_direct_kin_prompt_2": "1200b6b1a1c3637011cb34b63c901982b5e70ba2e94188d0e81e5522c7609555",
-    "afrimmlu_direct_kin_prompt_3": "68549a3863725ff3b3d1f91ceb9d6f9500fe90817033049cbf9370049d05fbf5",
-    "afrimmlu_direct_kin_prompt_4": "39b50af9b61c9300ba75321390a58b3070f84fc8df8dd2e8dc22f706ea871731",
-    "afrimmlu_direct_kin_prompt_5": "25571bae60961ac1d76fdcd6d238305ff1cf48fb2fb0318df92c70321ef526c4",
-    "afrimgsm_kin_prompt_1": "168779dfb4190c8de945bb2f67412c75f62ea2112fea55fe03d04959f12851ad",
-    "afrimgsm_kin_prompt_2": "0915b6f1de9543a9d5641bce63844258a2b2cf79ffd8817fe0d15dba2f623fb8",
-    "afrimgsm_kin_prompt_3": "393d9927dc8b70e9a44d0d99b8ca779d866055a53a623b254368f5bc6980fbe7",
-    "afrimgsm_kin_prompt_4": "b157d466dd11b1a1ba7d24e38dc55c94d82aad047188626d74e8793ac03a13dc",
-    "afrimgsm_kin_prompt_5": "444068bbff17ea47e57ee92aaad8cae67d05c1f03ceb697131a82cd986f24a71"
+    "afrimmlu_direct_kin_prompt_1": "229996ad750865cad991354fc75280bd00024ed1f05bada817dc57ef2d58af90",
+    "afrimmlu_direct_kin_prompt_2": "e3f650ced9b9f889e6f1931d7fd371df249165f94c9fe9a804369f38d0774ac4",
+    "afrimmlu_direct_kin_prompt_3": "4a7717d8f8af8c01134b30f8a33a83eec81b13cc76d60a48ed60e523c2151b14",
+    "afrimmlu_direct_kin_prompt_4": "d5eca6b95b360c7581e7c649043975fa4c44ddfe264fbd35f0e1d46c93bece3c",
+    "afrimmlu_direct_kin_prompt_5": "fc8f9bf572ff527e2e5688388ec2284bf2738618fb60fc17d68fb4822eab5bbe",
+    "afrimgsm_kin_prompt_1": "ad473148d03350507e74ada69a1c60b5e32c34f43e4b527a41319730deac456f",
+    "afrimgsm_kin_prompt_2": "5de737ddb3c86d43fc0f44fb2309f774543bf9921db11c7ace631974f4dd9eff",
+    "afrimgsm_kin_prompt_3": "52be8b2c3b7258e9c1c507e24053d2ca81e6eced788db6778d4187815dca6a79",
+    "afrimgsm_kin_prompt_4": "8820db1dfdab79f535e5e5f0c4ae11367624b5b4e59a046b3998a2c4aa2940c9",
+    "afrimgsm_kin_prompt_5": "04b07ea21de25e77a77542718fc340af657ee392a3f3c31abd64615f7e6cc7fc"
   },
   "model_source": "hf",
-  "model_name": "openai/gpt-oss-20b",
-  "model_name_sanitized": "openai__gpt-oss-20b",
+  "model_name": "google/gemma-4-31B-it",
+  "model_name_sanitized": "google__gemma-4-31B-it",
   "system_instruction": null,
   "system_instruction_sha": null,
-  "fewshot_as_multiturn": null,
-  "chat_template": null,
-  "chat_template_sha": null,
-  "total_evaluation_time_seconds": "8180.731361754937"
+  "fewshot_as_multiturn": true,
+  "chat_template": "{#\n  Template: Google Gemma 4 Canonical Chat Template\n  Author: Google Gemma Engineering Team\n  Published: 2026-07-09\n  Context: Fixed tool-calling loops, turn closures, and thinking content-ordering.\n#}\n{%- macro format_parameters(properties, required, filter_keys=false) -%}\n    {%- set standard_keys = ['description', 'type', 'properties', 'required', 'nullable'] -%}\n    {%- set ns = namespace(found_first=false) -%}\n    {%- for key, value in properties | dictsort -%}\n        {%- set add_comma = false -%}\n        {%- if not filter_keys or key not in standard_keys -%}\n            {%- if ns.found_first %},{% endif -%}\n            {%- set ns.found_first = true -%}\n            {{ key }}:{\n            {%- if value['description'] -%}\n                description:<|\"|>{{ value['description'] }}<|\"|>\n                {%- set add_comma = true -%}\n            {%- endif -%}\n            {%- if value['type'] | upper == 'STRING' -%}\n                {%- if value['enum'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    enum:{{ format_argument(value['enum']) }}\n                {%- endif -%}\n            {%- elif value['type'] | upper == 'ARRAY' -%}\n                {%- if value['items'] is mapping and value['items'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    items:{\n                    {%- set ns_items = namespace(found_first=false) -%}\n                    {%- for item_key, item_value in value['items'] | dictsort -%}\n                        {%- if item_value is not none -%}\n                            {%- if ns_items.found_first %},{% endif -%}\n                            {%- set ns_items.found_first = true -%}\n                            {%- if item_key == 'properties' -%}\n                                properties:{\n                                {%- if item_value is mapping -%}\n                                    {{- format_parameters(item_value, value['items']['required'] | default([])) -}}\n                                {%- endif -%}\n                                }\n                            {%- elif item_key == 'required' -%}\n                                required:[\n                                {%- for req_item in item_value -%}\n                                    <|\"|>{{- req_item -}}<|\"|>\n                                    {%- if not loop.last %},{% endif -%}\n                                {%- endfor -%}\n                                ]\n                            {%- elif item_key == 'type' -%}\n                                {%- if item_value is string -%}\n                                    type:{{ format_argument(item_value | upper) }}\n                                {%- else -%}\n                                    type:{{ format_argument(item_value | map('upper') | list) }}\n                                {%- endif -%}\n                            {%- else -%}\n                                {{ item_key }}:{{ format_argument(item_value) }}\n                            {%- endif -%}\n                        {%- endif -%}\n                    {%- endfor -%}\n                    }\n                {%- endif -%}\n            {%- endif -%}\n            {%- if value['nullable'] %}\n                {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                nullable:true\n            {%- endif -%}\n            {%- if value['type'] | upper == 'OBJECT' -%}\n                {%- if value['properties'] is defined and value['properties'] is mapping -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    properties:{\n                    {{- format_parameters(value['properties'], value['required'] | default([])) -}}\n                    }\n                {%- elif value is mapping -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    properties:{\n                    {{- format_parameters(value, value['required'] | default([]), filter_keys=true) -}}\n                    }\n                {%- endif -%}\n                {%- if value['required'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    required:[\n                    {%- for item in value['required'] | default([]) -%}\n                        <|\"|>{{- item -}}<|\"|>\n                        {%- if not loop.last %},{% endif -%}\n                    {%- endfor -%}\n                    ]\n                {%- endif -%}\n            {%- endif -%}\n            {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n            type:<|\"|>{{ value['type'] | upper }}<|\"|>}\n        {%- endif -%}\n    {%- endfor -%}\n{%- endmacro -%}\n{%- macro format_function_declaration(tool_data) -%}\n    declaration:{{- tool_data['function']['name'] -}}{description:<|\"|>{{- tool_data['function']['description'] -}}<|\"|>\n    {%- set params = tool_data['function']['parameters'] -%}\n    {%- if params -%}\n        ,parameters:{\n        {%- if params['properties'] -%}\n            properties:{ {{- format_parameters(params['properties'], params['required']) -}} },\n        {%- endif -%}\n        {%- if params['required'] -%}\n            required:[\n            {%- for item in params['required'] -%}\n                <|\"|>{{- item -}}<|\"|>\n                {{- ',' if not loop.last -}}\n            {%- endfor -%}\n            ],\n        {%- endif -%}\n        {%- if params['type'] -%}\n            type:<|\"|>{{- params['type'] | upper -}}<|\"|>}\n        {%- endif -%}\n    {%- endif -%}\n    {%- if 'response' in tool_data['function'] -%}\n        {%- set response_declaration = tool_data['function']['response'] -%}\n        ,response:{\n        {%- if response_declaration['description'] -%}\n            description:<|\"|>{{- response_declaration['description'] -}}<|\"|>,\n        {%- endif -%}\n        {%- if response_declaration['type'] | upper == 'OBJECT' -%}\n            type:<|\"|>{{- response_declaration['type'] | upper -}}<|\"|>}\n        {%- endif -%}\n    {%- endif -%}\n    }\n{%- endmacro -%}\n{%- macro format_argument(argument, escape_keys=True) -%}\n    {%- if argument is none -%}\n        {{- 'null' -}}\n    {%- elif argument is string -%}\n        {{- '<|\"|>' + argument + '<|\"|>' -}}\n    {%- elif argument is boolean -%}\n        {{- 'true' if argument else 'false' -}}\n    {%- elif argument is mapping -%}\n        {{- '{' -}}\n        {%- set ns = namespace(found_first=false) -%}\n        {%- for key, value in argument | dictsort -%}\n            {%- if ns.found_first %},{% endif -%}\n            {%- set ns.found_first = true -%}\n            {%- if escape_keys -%}\n                {{- '<|\"|>' + key + '<|\"|>' -}}\n            {%- else -%}\n                {{- key -}}\n            {%- endif -%}\n            :{{- format_argument(value, escape_keys=escape_keys) -}}\n        {%- endfor -%}\n        {{- '}' -}}\n    {%- elif argument is sequence -%}\n        {{- '[' -}}\n        {%- for item in argument -%}\n            {{- format_argument(item, escape_keys=escape_keys) -}}\n            {%- if not loop.last %},{% endif -%}\n        {%- endfor -%}\n        {{- ']' -}}\n    {%- else -%}\n        {{- argument -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro strip_thinking(text) -%}\n    {%- set ns = namespace(result='') -%}\n    {%- for part in text.split('<channel|>') -%}\n        {%- if '<|channel>' in part -%}\n            {%- set ns.result = ns.result + part.split('<|channel>')[0] -%}\n        {%- else -%}\n            {%- set ns.result = ns.result + part -%}\n        {%- endif -%}\n    {%- endfor -%}\n    {{- ns.result | trim -}}\n{%- endmacro -%}\n\n{%- macro format_tool_response_block(tool_name, response) -%}\n    {{- '<|tool_response>' -}}\n    {%- if response is mapping -%}\n        {{- 'response:' + tool_name + '{' -}}\n        {%- for key, value in response | dictsort -%}\n            {{- key -}}:{{- format_argument(value, escape_keys=False) -}}\n            {%- if not loop.last %},{% endif -%}\n        {%- endfor -%}\n        {{- '}' -}}\n    {%- else -%}\n        {{- 'response:' + tool_name + '{value:' + format_argument(response, escape_keys=False) + '}' -}}\n    {%- endif -%}\n    {{- '<tool_response|>' -}}\n{%- endmacro -%}\n\n{#- ===== SETUP ===== -#}\n{%- set ns = namespace(prev_message_type=None, prev_non_tool_role=None) -%}\n{%- set loop_messages = messages -%}\n{%- set enable_thinking = enable_thinking | default(false) -%}\n{%- set preserve_thinking = preserve_thinking | default(false) -%}\n{{- bos_token -}}\n{#- Handle System/Tool Definitions Block -#}\n{%- if enable_thinking or tools or (messages and messages[0]['role'] in ['system', 'developer']) -%}\n    {{- '<|turn>system\\n' -}}\n    {#- Inject Thinking token at the very top of the FIRST system turn -#}\n    {%- if enable_thinking -%}\n        {{- '<|think|>\\n' -}}\n        {%- set ns.prev_message_type = 'think' -%}\n    {%- endif -%}\n    {%- if messages and messages[0]['role'] in ['system', 'developer'] -%}\n        {%- if messages[0]['content'] is string -%}\n            {{- messages[0]['content'] | trim -}}\n        {%- elif messages[0]['content'] is sequence -%}\n            {%- for item in messages[0]['content'] -%}\n                {{- item['text'] | trim + ' '-}}\n            {%- endfor -%}\n        {%- endif -%}\n        {%- set loop_messages = messages[1:] -%}\n    {%- endif -%}\n    {%- if tools -%}\n        {%- for tool in tools %}\n            {{- '<|tool>' -}}\n            {{- format_function_declaration(tool) | trim -}}\n            {{- '<tool|>' -}}\n        {%- endfor %}\n        {%- set ns.prev_message_type = 'tool' -%}\n    {%- endif -%}\n    {{- '<turn|>\\n' -}}\n{%- endif %}\n\n{#- Pre-scan: find last user message index for reasoning guard -#}\n{%- set ns_turn = namespace(last_user_idx=-1) -%}\n{%- for i in range(loop_messages | length) -%}\n    {%- if loop_messages[i]['role'] == 'user' -%}\n        {%- set ns_turn.last_user_idx = i -%}\n    {%- endif -%}\n{%- endfor -%}\n\n{#- Loop through messages -#}\n{%- for message in loop_messages -%}\n    {%- if message['role'] != 'tool' -%}\n    {%- set ns.prev_message_type = None -%}\n    {%- set role = 'model' if message['role'] == 'assistant' else message['role'] -%}\n    {#- Detect continuation using tracked state — O(1) instead of O(n) backward scan -#}\n    {%- set continue_same_model_turn = (role == 'model' and ns.prev_non_tool_role == 'assistant') -%}\n    {%- if not continue_same_model_turn -%}\n        {{- '<|turn>' + role + '\\n' }}\n\n    {%- endif -%}\n\n    {#- Render reasoning/reasoning_content as thinking channel -#}\n    {%- set thinking_text = message.get('reasoning') or message.get('reasoning_content') -%}\n    {%- set thinking_gate = (loop.index0 > ns_turn.last_user_idx) or (preserve_thinking and message.get('tool_calls')) -%}\n    {%- if thinking_text and thinking_gate -%}\n        {{- '<|channel>thought\\n' + thinking_text + '\\n<channel|>' -}}\n    {%- endif -%}\n\n            {%- if message.get('tool_calls') -%}\n                {%- for tool_call in message.get('tool_calls') -%}\n                    {%- set function = tool_call['function'] -%}\n                    {{- '<|tool_call>call:' + function['name'] + '{' -}}\n                    {%- if function['arguments'] is mapping -%}\n                        {%- set ns_args = namespace(found_first=false) -%}\n                        {%- for key, value in function['arguments'] | dictsort -%}\n                            {%- if ns_args.found_first %},{% endif -%}\n                            {%- set ns_args.found_first = true -%}\n                            {{- key -}}:{{- format_argument(value, escape_keys=False) -}}\n                        {%- endfor -%}\n                    {%- elif function['arguments'] is none -%}\n                    {%- else -%}\n                        {{- raise_exception(\n                            \"chat_template: tool_calls[].function.arguments must be a \"\n                            \"JSON object (mapping), not a string. Deserialize arguments \"\n                            \"before passing to the template.\"\n                        ) -}}\n                    {%- endif -%}\n                    {{- '}<tool_call|>' -}}\n                {%- endfor -%}\n                {%- set ns.prev_message_type = 'tool_call' -%}\n            {%- endif -%}\n\n            {%- set ns_tr_out = namespace(flag=false) -%}\n            {%- if message.get('tool_responses') -%}\n                {#- Legacy: tool_responses embedded on the assistant message (Google/Gemma native) -#}\n                {%- for tool_response in message.get('tool_responses') -%}\n                    {{- format_tool_response_block(tool_response['name'] | default('unknown', true), tool_response['response']) -}}\n                    {%- set ns_tr_out.flag = true -%}\n                    {%- set ns.prev_message_type = 'tool_response' -%}\n                {%- endfor -%}\n            {%- elif message.get('tool_calls') -%}\n                {#- OpenAI Chat Completions: forward-scan consecutive role:tool messages -#}\n                {%- set ns_tool_scan = namespace(stopped=false) -%}\n                {%- for k in range(loop.index0 + 1, loop_messages | length) -%}\n                    {%- if ns_tool_scan.stopped -%}\n                    {%- elif loop_messages[k]['role'] != 'tool' -%}\n                        {%- set ns_tool_scan.stopped = true -%}\n                    {%- else -%}\n                        {%- set follow = loop_messages[k] -%}\n                        {#- Resolve tool_call_id to function name -#}\n                        {%- set ns_tname = namespace(name=follow.get('name') or 'unknown') -%}\n                        {%- for tc in message.get('tool_calls') -%}\n                            {%- if tc.get('id') == follow.get('tool_call_id') -%}\n                                {%- set ns_tname.name = tc['function']['name'] -%}\n                            {%- endif -%}\n                        {%- endfor -%}\n                        {#- Handle content as string or content-parts array -#}\n                        {%- set tool_body = follow.get('content') -%}\n                        {%- if tool_body is string -%}\n                            {{- format_tool_response_block(ns_tname.name, tool_body) -}}\n                        {%- elif tool_body is sequence and tool_body is not string -%}\n                            {%- set ns_txt = namespace(s='') -%}\n                            {%- for part in tool_body -%}\n                                {%- if part.get('type') == 'text' -%}\n                                    {%- set ns_txt.s = ns_txt.s + (part.get('text') | default('')) -%}\n                                {%- endif -%}\n                            {%- endfor -%}\n                            {{- format_tool_response_block(ns_tname.name, ns_txt.s) -}}\n                            {%- for part in tool_body -%}\n                                {%- if part.get('type') in ['image', 'image_url'] -%}\n                                    {{- '<|image|>' -}}\n                                {%- elif part.get('type') in ['audio', 'input_audio'] -%}\n                                    {{- '<|audio|>' -}}\n                                {%- elif part.get('type') == 'video' -%}\n                                    {{- '<|video|>' -}}\n                                {%- endif -%}\n                            {%- endfor -%}\n                        {%- else -%}\n                            {{- format_tool_response_block(ns_tname.name, tool_body) -}}\n                        {%- endif -%}\n                        {%- set ns_tr_out.flag = true -%}\n                        {%- set ns.prev_message_type = 'tool_response' -%}\n                    {%- endif -%}\n                {%- endfor -%}\n            {%- endif -%}\n\n            {%- set captured_content -%}\n            {%- if message.get('content') is string -%}\n                {%- if role == 'model' -%}\n                    {{- strip_thinking(message['content']) -}}\n                {%- else -%}\n                    {{- message['content'] | trim -}}\n                {%- endif -%}\n            {%- elif message.get('content') is sequence -%}\n                {%- for item in message['content'] -%}\n                    {%- if item.get('type') == 'text' -%}\n                        {%- if role == 'model' -%}\n                            {{- strip_thinking(item['text']) -}}\n                        {%- else -%}\n                            {{- item['text'] | trim -}}\n                        {%- endif -%}\n                    {%- elif item.get('type') in ['image', 'image_url'] -%}\n                        {{- '<|image|>' -}}\n                    {%- elif item.get('type') in ['audio', 'input_audio'] -%}\n                        {{- '<|audio|>' -}}\n                    {%- elif item.get('type') == 'video' -%}\n                        {{- '<|video|>' -}}\n                    {%- endif -%}\n                {%- endfor -%}\n            {%- endif -%}\n            {%- endset -%}\n\n            {{- captured_content -}}\n            {%- set has_content = captured_content | trim | length > 0 -%}\n\n        {#- Forward-scan: find next non-tool message role for continuation detection -#}\n        {%- set next_nt = namespace(role=None, found=false) -%}\n        {%- for j in range(loop.index0 + 1, loop_messages | length) -%}\n            {%- if not next_nt.found -%}\n                {%- if loop_messages[j]['role'] != 'tool' -%}\n                    {%- set next_nt.role = loop_messages[j]['role'] -%}\n                    {%- set next_nt.found = true -%}\n                {%- endif -%}\n            {%- endif -%}\n        {%- endfor -%}\n\n        {%- set continues_into_next = (\n            role == 'model'\n            and next_nt.role == 'assistant'\n            and (not message.get('tool_calls') or ns_tr_out.flag)\n        ) -%}\n\n        {%- if ns.prev_message_type == 'tool_call' and not ns_tr_out.flag -%}\n            {{- '<|tool_response>' -}}\n        {%- elif continues_into_next -%}\n        {%- elif not (ns_tr_out.flag and not has_content and not next_nt.found) -%}\n            {{- '<turn|>\\n' -}}\n        {%- endif -%}\n\n    {#- Track previous non-tool role for next iteration (avoids O(n) backward scan) -#}\n    {%- set ns.prev_non_tool_role = message['role'] -%}\n    {%- endif -%}\n{%- endfor -%}\n\n{%- if add_generation_prompt -%}\n    {%- if ns.prev_message_type != 'tool_response' and ns.prev_message_type != 'tool_call' -%}\n        {{- '<|turn>model\\n' -}}\n        {%- if not enable_thinking -%}\n            {{- '<|channel>thought\\n<channel|>' -}}\n        {%- endif -%}\n    {%- elif ns.prev_message_type == 'tool_response' and enable_thinking -%}\n        {{- '<|channel>thought\\n' -}}\n    {%- endif -%}\n{%- endif -%}\n",
+  "chat_template_sha": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+  "total_evaluation_time_seconds": "7322.231635603006"
 }

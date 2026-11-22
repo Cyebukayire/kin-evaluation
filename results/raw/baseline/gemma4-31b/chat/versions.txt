@@ -1,4 +1,6 @@
 accelerate==1.15.0
+kernels==0.17.2
 lm_eval==0.4.13
 torch==2.14.1+cu130
 transformers==5.22.2
+git_commit=752313f7aeb44e1c44019a94e336558f6aa0b565

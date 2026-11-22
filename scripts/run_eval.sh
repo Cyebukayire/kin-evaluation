@@ -32,7 +32,7 @@ case "$WHICH" in
 esac
 
 OFFLINE_ENV="env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1"
-# gpt-oss GPU kernel (kernels-community/gpt-oss-triton-kernels, branch v1) is pre-cached at a pinned commit: all models run fully offline
+# gpt-oss GPU kernel (kernels-community/gpt-oss-triton-kernels, kernel repo type, version 1 = commit 9d361800) is pre-cached: all models run fully offline
 
 if [ -n "$LIMIT" ]; then
   OUT=results/raw/smoke/$WHICH/$MODE$SUFFIX
@@ -56,6 +56,12 @@ fi
 echo "run: model=$WHICH mode=$MODE lang=$EVAL_LANG limit=${LIMIT:-none} retriever=${RETRIEVER:-none} k=${RAG_K:-} out=$OUT"
 if [ -z "$LIMIT" ] && [ -d "$OUT" ] && [ "${FORCE:-0}" != "1" ]; then
   echo "refusing to overwrite existing results in $OUT (rerun with FORCE=1 to replace them)"; exit 1
+fi
+BACKUP=""
+if [ -z "$LIMIT" ] && [ -d "$OUT" ]; then   # FORCE=1: keep the old results until the new run has succeeded
+  BACKUP=/local/scratch/$USER/archive/replaced/$OUT-$(date +%Y%m%dT%H%M%S)
+  mkdir -p "$(dirname "$BACKUP")" && mv "$OUT" "$BACKUP"
+  echo "moved old results to $BACKUP (deleted only if this run succeeds)"
 fi
 rm -rf "$OUT" && mkdir -p "$OUT"
 
@@ -89,7 +95,8 @@ fi
 ARCHIVE=/local/scratch/$USER/archive/$OUT  # second copy outside the repo, safe from re-clones and git clean
 mkdir -p "$ARCHIVE" && cp "$OUT"/*/samples_*.jsonl.gz "$ARCHIVE"/
 echo "git_commit=$(git rev-parse HEAD)" >> "$OUT/versions.txt"
-case "$WHICH" in gptoss-*) echo "gpt_oss_kernel=kernels-community/gpt-oss-triton-kernels@$(cat "${HF_HOME:-$HOME/.cache/huggingface}/hub/models--kernels-community--gpt-oss-triton-kernels/refs/v1" 2>/dev/null || echo MISSING)" >> "$OUT/versions.txt" ;; esac
+case "$WHICH" in gptoss-*) echo "gpt_oss_kernel=kernels-community/gpt-oss-triton-kernels@$(cat "${HF_HOME:-$HOME/.cache/huggingface}/hub/kernels--kernels-community--gpt-oss-triton-kernels/refs/v1" 2>/dev/null || echo MISSING)" >> "$OUT/versions.txt" ;; esac
 python analysis/summarize_baseline.py "$OUT" | tee "$OUT/summary.txt"
+if [ -n "$BACKUP" ]; then rm -rf "$BACKUP"; echo "run succeeded: removed $BACKUP"; fi
 exit
 }

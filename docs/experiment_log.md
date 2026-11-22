@@ -1,0 +1,77 @@
+# Experiment log: decisions, job settings, incidents
+
+One place for every decision that affects the results, so the experiments can be repeated and judged.
+Add an entry whenever a setting changes or a run is redone, with the reason. Never edit an old entry; add a new one.
+
+## 1. Slurm job settings (as finally used)
+
+| Run type | Partition | Time limit | Other | Typical runtime |
+|---|---|---|---|---|
+| Closed-book baseline, one model × one language (10 tasks) | `h100day` | from `slurm/run.sbatch` | `--batch_size auto` | Gemma 2: 1.2–2 h; Gemma 4: 2.4–3.1 h; Qwen: 3.2–4.5 h; gpt-oss-120b: 5–6 h |
+| Retrieval-augmented Gemma 2 (AfriMMLU, 5 prompts) | `h100hour` | `--time=01:00:00` | `--batch_size auto`; k=3 without math: `BATCH_SIZE=8` (see 3.6) | 10–28 min |
+| KinyaColBERT retrieval (49,732 passages, 583 questions) | `h100hour` | 01:00:00 | `--gres=gpu:1 -c 8 --mem 64G` | 12 min |
+| MorphoKIN parsing | `h100hour`/`h100day` | 00:30:00–00:50:00 | `-c 16 --mem 64G` (MorphoKIN needs ≥18 GB, faster mode 58 GB) | 5–11 min |
+
+Cluster limits: 1 GPU per user; a per-user cap on submitted jobs (`QOSMaxSubmitJobPerUserLimit`: the 4th
+`h100hour` job was rejected on 2026-11-22). The default partition is `h100week`, so always pass `--partition`.
+A job whose time limit exceeds its partition's maximum waits forever with reason `PartitionConfig` /
+`PartitionTimeLimit`. Fix in place: `scontrol update JobId=<id> Partition=<p> TimeLimit=<t>`.
+
+## 2. Decisions
+
+- **Retrieval corpus:** Kinyarwanda Wikipedia + KINNEWS **training split only** (the test split stays unseen).
+  ~100-word sentence-aware passages, deduplicated, English-filtered → 49,732 passages.
+- **Same protocol for every retriever:** the same queries (question + choices), the same output format, one
+  passage per article, the same prompt (`Context: [1] title: text` before the IrokoBench prompt; identical to
+  IrokoBench when k=0). Only the retriever changes.
+- **Grid:** k ∈ {1, 3}, with and without retrieval for `elementary_mathematics`, for both BM25 and KinyaColBERT.
+- **KinyaColBERT:** the authors' code is imported, not rewritten (DeepKIN-AgAI). Two speed-only changes,
+  verified identical to their loop (max abs difference 8.94e-08).
+- **MorphoKIN v2.0.0** (the only version available to us): agrees with the authors' parses on 97.5% of words
+  (50-passage sample of their agriculture benchmark); differences are alternative analyses of ambiguous words.
+- **Error analysis:** "robust" = the same outcome under all 5 prompts, which rules out the 25% guessing rate.
+  Question-level analysis covers 3 of 5 models (gpt-oss had no sample logs until its rerun).
+- **No rerunning to change results (2026-11-22).** Unexpected results are checked for faults (prompt
+  inspection, retrieved passages, code diffs); a run is redone only for a documented technical cause.
+  Checks after the KinyaColBERT results found no pipeline fault: prompts are built correctly, and the
+  passages are on topic at best but rarely contain the answer (corpus coverage).
+- **Statistics:** exact McNemar tests, per prompt and pooled over prompts. Pooled tests count each question
+  5 times, so they overstate significance; reported with that caveat.
+
+## 3. Incidents and reruns (with cause)
+
+1. Torch upgrade broke CUDA → reinstalled torch cu130, pinned `fsspec<=2026.7.0`.
+2. Gemma 4 degenerate output → missing BOS token → `add_bos_token=True`; Gemma 4 rerun.
+3. `run_eval.sh` edited while a job ran (exit 127) → whole script wrapped in `{ … exit }`; the affected
+   Gemma 4 run was marked provisional and redone. The provisional AfriMGSM numbers (58.4 eng; Qwen 33.6 kin)
+   are superseded by 58.8 and 34.0.
+4. Sample logs lost to a re-clone / `git clean` → samples are gzipped, committed, and copied to an archive.
+5. Overwrite guard added to `run_eval.sh` after a run replaced a results folder (`FORCE=1` to replace).
+6. **gpt-oss kernel (2026-11-22).** gpt-oss-20b reruns crashed offline: its GPU kernel was not cached.
+   First attempt cached the kernel as the wrong repository type ("model", commit `0f351046…`), which the
+   kernels library does not read. Fixed by caching it as the library's own "kernel" repository type: version 1
+   = commit `9d361800edf5e0ceac59b613bac2cf9c50795f03` (the build that actually loads; offline load verified).
+   The stale model-type copy was moved to `archive/old_cache/`. All models now run fully offline and the
+   commit is written to `versions.txt`. gpt-oss-120b rerun under the earlier online setting agreed with the
+   original within 1 question per prompt.
+7. **gpt-oss-120b is below chance on AfriMMLU (kin) prompts 2–5** (~21%), in both the original run and the
+   rerun: consistent behaviour, not a fault. Likely cause: log-likelihood scoring without its chat format.
+   Reported as a limitation.
+8. **Slide table placeholder (2026-11-22):** a gpt-oss-120b row (60/80/50/30) was never replaced with real
+   values. Real values come from `summary.txt`. Tables for slides should be generated by script, not typed.
+9. **KinyaColBERT k=3 without math (2026-11-22):** job 18619 ran out of GPU memory at `--batch_size auto`
+   (long k=3 prompts); rerun with `BATCH_SIZE=8`, which does not change log-likelihood scores. Jobs 18627 and
+   18839–18841 stopped at the overwrite guard (no results lost).
+10. **KinyaColBERT reproducibility rerun (2026-11-22).** k=3, k=1 and k=1-no-math rerun: k=1 identical;
+   k=1-no-math within 0.4 points per prompt; k=3 within 1.0 point (prompt 1, 5 questions), means unchanged.
+   Cause: the k=3 rerun used `BATCH_SIZE=4` (original: auto); in bf16 the batch size changes padding and
+   rounding, which can flip near-tied answer options. Reruns kept in `results/raw/rag/rerun-2026-11-22/`;
+   originals restored from git. k=3-no-math has only the 2026-11-22 result (in the rerun folder).
+11. **FORCE reruns no longer delete old results first (2026-11-22).** A crashed FORCE rerun had emptied the
+   gpt-oss-20b folder (recovered from git). `run_eval.sh` now moves old results to `archive/replaced/` and deletes
+   them only after the new run succeeds.
+12. **Gemma 4 underperforms in English in nochat mode (2026-11-22).** No answer-position bias on AfriMMLU, but
+   on AfriMGSM (eng) 59 of 103 errors are bare numbers without reasoning (34) or endless repetition (25); in
+   repetition cases the correct answer can be scored wrong (flexible-extract takes the last, truncated number).
+   A 20-question chat-template smoke test produced clean, terminated answers. Decision: report both nochat
+   and chat (each model's chat template, thinking mode at the template default) for all models.
