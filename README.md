@@ -1,159 +1,86 @@
 # kin-evaluation
 
-Evaluating LLMs on Kinyarwanda question answering, and testing whether morphology-aware retrieval (KinyaColBERT) improves them.
-CS 371W, Emory University — Peace Cyebukayire, Miya Fu, Ramlah Amer, Jinho D. Choi.
+Evaluating open LLMs on Kinyarwanda question answering (IrokoBench AfriMMLU
+and AfriMGSM), with and without retrieved passages (BM25 and KinyaColBERT).
 
-## Layout
+## Setup
 
-```
-configs/
-  datasets.yaml        dataset registry: source, splits, storage location (outside the repo)
-src/kin_eval/
-  data.py              downloads datasets and loads them in one common format
-slurm/
-  run.sbatch           generic Slurm runner: resources only, then runs the script you pass
-scripts/
-  setup_env.sh         one-time package install into the kin-eval conda env
-  download_assets.sh   cache model weights + baseline datasets for offline Slurm jobs
-  download_data.py     download datasets listed in configs/datasets.yaml
-  run_eval.sh      baseline: closed-book LLM on AfriMMLU + AfriMGSM (Kinyarwanda)
-analysis/
-  summarize_baseline.py  per-prompt scores, best prompt vs. published, mean ± sd
-results/raw/           lm-eval outputs (not committed)
-logs/                  Slurm logs (not committed)
-```
-
-## Experiment status
-
-| # | Experiment | Status |
-|---|---|---|
-| 0 | Reproduce KinyaColBERT retrieval (agricultural benchmark) | done |
-| 1 | Baseline: Gemma 2 27B-it, AfriMMLU + AfriMGSM (kin), nochat and chat | in progress |
-| 2 | Baseline: LLaMA 3.1 70B-it, AfriMMLU + AfriMGSM (kin) | after 1; needs 2 GPUs |
-| 3 | Retrieval augmentation with KinyaColBERT | needs MorphoKIN + corpus |
-| 4 | Class-aware tier 1 | needs affix inventory from MORPHODATA |
-
-## Baseline: reproduce IrokoBench
-
-Published in-language Kinyarwanda scores (Adelani et al., 2025):
-
-| Model | AfriMMLU | AfriMGSM |
-|---|---|---|
-| Gemma 2 27B-it | 40.2 | 32.4 |
-| LLaMA 3.1 70B-it | 38.6 | 26.4 |
-
-Reproduced if the best prompt is within about 2 points.
-
-### 1. One-time setup
-
-Request model access on Hugging Face (logged in):
-- Gemma 2: https://huggingface.co/google/gemma-2-27b-it
-- LLaMA 3.1: https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct
-
-The cluster's default shell is ksh; conda needs bash. Start `bash` first in any new terminal or tmux window.
+Python 3.15, one GPU (we used an H100 80 GB), Slurm.
 
 ```bash
-bash
-cd /local/scratch/$USER/code
-git clone https://github.com/Cyebukayire/kin-evaluation.git
-cd kin-evaluation
-mkdir -p logs                                   # Slurm cannot create it
-
-bash scripts/setup_env.sh                       # installs requirements into the kin-eval conda env
-
-# Hugging Face login, saved where the scripts look for it
-echo 'export HF_HOME=/local/scratch/$USER/hf_cache' >> ~/.bashrc
-export HF_HOME=/local/scratch/$USER/hf_cache
-hf auth login                                   # read token from https://huggingface.co/settings/tokens
-hf auth whoami
+conda create -n kin-eval python=3.15 && conda activate kin-eval
+pip install lm_eval==0.4.13 transformers==5.22.2 torch==2.14.1 accelerate==1.15.0 kernels==0.17.2 \
+    rank_bm25 progressbar2==4.5.0 typed-argument-parser==1.11.0 matplotlib openpyxl
 ```
 
-Download the model and datasets (about 55 GB for Gemma 2), from the access node, which has internet:
+All paths to data and models outside this repo are in `configs/paths.env`. Put your own paths in
+`configs/paths.local.env` (not committed), then check them:
 
 ```bash
-tmux new -s download bash                       # detach: Ctrl+B then D; reattach: tmux attach -t download
-conda activate kin-eval
-bash scripts/download_assets.sh gemma2-27b
+bash scripts/check_paths.sh
 ```
 
-Slurm jobs run offline from this cache.
+Not included in this repo:
+- KINNEWS (copyright): download the train split yourself.
+- MorphoKIN and its license: request from the KINLP team.
+- KinyaColBERT code and model: [c4ir-rw/ac-ai-models](https://github.com/c4ir-rw/ac-ai-models) (`DeepKIN-AgAI`).
 
-### 2. Run
-
-Resources per job (defaults come from `slurm/run.sbatch`; the commands below override partition and time):
-
-| Job | Partition | GPUs | Memory | Time limit | Expected |
-|---|---|---|---|---|---|
-| Smoke test (10 questions per prompt) | `h100hour` | 1 | 128G | 50 min | ~10–20 min |
-| Full run, Gemma 2 27B | `h100day` | 1 | 128G | 12 h (default) | a few hours |
-| Full run, LLaMA 3.1 70B | `h100day` | 2 | 128G | 12 h (default) | longer; not run yet |
-
-From the repo root.
+## 1. Baselines
 
 ```bash
-SMOKE_NOCHAT=$(sbatch --parsable --job-name=g2-smoke-nochat --partition=h100hour --time=00:50:00 \
-  slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat 10)
-SMOKE_CHAT=$(sbatch --parsable --job-name=g2-smoke-chat --partition=h100hour --time=00:50:00 \
-  slurm/run.sbatch scripts/run_eval.sh gemma2-27b chat 10)
-
-sbatch --job-name=g2-full-nochat --partition=h100day --dependency=afterok:$SMOKE_NOCHAT \
-  slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat
-sbatch --job-name=g2-full-chat --partition=h100day --dependency=afterok:$SMOKE_CHAT \
-  slurm/run.sbatch scripts/run_eval.sh gemma2-27b chat
+sbatch --partition=h100day slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat            # Kinyarwanda
+EVAL_LANG=eng sbatch --partition=h100day slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat
 ```
 
-Check and follow jobs:
+Models: `gemma2-27b`, `gemma4-31b`, `qwen38-27b`, `gptoss-20b`, `gptoss-120b`.
+Use `chat` instead of `nochat` to apply the model's chat template.
+Results go to `results/raw/baseline/<model>/<mode>/` (`summary.txt` has the scores).
+
+## 2. Retrieval corpus
 
 ```bash
-squeue -u $USER -o "%.8i %.10P %.18j %.2t %.10M %.20E %R"   # full names, state, dependencies
-tail -f logs/<job-name>-<jobid>.out                           # Ctrl+C stops watching; the job keeps running
-scancel <jobid>                                               # e.g. full runs left with DependencyNeverSatisfied
+source configs/paths.env
+python scripts/rag/build_corpus.py --wiki $WIKI_DIR --kinnews $KINNEWS_TRAIN --out $CORPUS_DIR
 ```
 
-`nochat` sends the raw prompt (lm-eval's default); `chat` applies Gemma's chat template. IrokoBench does not
-say which it used, so we run both; whichever reproduces the published scores is the setting for every later
-experiment.
+## 3. Retrieval
 
-LLaMA 3.1 70B needs two GPUs (about 140 GB in bf16):
+BM25:
+```bash
+python scripts/rag/retrieve_bm25.py $CORPUS_DIR/passages.jsonl results/retrieval/bm25/afrimmlu_kin.jsonl
+```
+
+KinyaColBERT (texts are first analyzed with MorphoKIN):
+```bash
+python scripts/kinyacolbert/export_texts.py
+bash scripts/kinyacolbert/parse_morphokin.sh $KCB_WORK_DIR corpus_passage_text.txt 16
+bash scripts/kinyacolbert/parse_morphokin.sh $KCB_WORK_DIR afrimmlu_query_text.txt 16
+sbatch --partition=h100hour --time=01:00:00 --gres=gpu:1 --mem 64G --wrap \
+    "python scripts/kinyacolbert/retrieve_kinyacolbert.py results/retrieval/kinyacolbert/afrimmlu_kin.jsonl"
+```
+
+## 4. Retrieval-augmented runs (Gemma 2, AfriMMLU)
 
 ```bash
-sbatch --job-name=l3-full-nochat --partition=h100day --gres=gpu:2 \
-  slurm/run.sbatch scripts/run_eval.sh llama31-70b nochat
+RETRIEVER=bm25 RAG_K=3 sbatch --partition=h100hour --time=01:00:00 slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat
 ```
 
-### 3. Results
+Change `RETRIEVER` (`bm25`, `kinyacolbert`) and `RAG_K` (`1`, `3`). Add
+`RAG_SKIP_SUBJECTS=elementary_mathematics` to turn retrieval off for math.
+Results go to `results/raw/rag/<retriever>-k<k>/`.
 
-Each job prints a summary at the end and saves it as `results/raw/<smoke|baseline>/<model>/<mode>/summary.txt`.
-To re-run it:
+## 5. Analysis and figures
 
 ```bash
-python analysis/summarize_baseline.py results/raw/baseline/gemma2-27b/nochat
+python analysis/error_analysis.py --models gemma2-27b gemma4-31b qwen38-27b
+python analysis/robust_and_rag.py --models gemma2-27b gemma4-31b qwen38-27b
+python analysis/make_figures.py
 ```
 
-Smoke-test scores are meaningless (10 questions); only check that the summary exists.
-Per-question outputs (`samples_*.jsonl`) are kept for significance tests against later runs.
-
-## Data
-
-Datasets are listed in `configs/datasets.yaml` and stored outside the repo under `data_root`
-(default `/local/scratch/$USER/data`), one `.jsonl` file per split:
-
-```bash
-python scripts/download_data.py afrimmlu afrimgsm afriqa    # or --all
-```
-
-```python
-import sys; sys.path.insert(0, "src")
-from kin_eval.data import load
-test = load("afrimmlu", "test")      # keys: id, question, choices, answer, answer_index, image, meta
-```
-
-The baseline does not read these files; lm-eval loads AfriMMLU and AfriMGSM from the Hugging Face cache.
-They are for our own scripts (retrieval, prompting, analysis).
+Tables go to `results/analysis/`, figures to `results/figures/`.
 
 ## Notes
 
-- AfriMMLU is scored by log-likelihood over A–D; AfriMGSM by greedy generation, taking the last number in the answer.
-- Gemma 2 runs in bfloat16 with eager attention (float16 is unstable for Gemma 2).
-- Do not quantize LLaMA 3.1 70B to fit one GPU; it changes the scores.
-- Never commit the MorphoKIN license (`*.dat`), MORPHODATA, model weights or Hugging Face tokens.
+- Runs are offline. Each run saves its package versions and git commit in `versions.txt`.
+- `run_eval.sh` will not overwrite existing results. Use `FORCE=1` to rerun.
+- Our changes: `docs/experiment_log.md`.
