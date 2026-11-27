@@ -1,0 +1,7 @@
+accelerate==1.15.0
+kernels==0.17.2
+lm_eval==0.4.13
+torch==2.14.1+cu130
+transformers==5.22.2
+git_commit=45f7efcb9459086924c9cfa4b6937b81ad7f0fde
+gpt_oss_kernel=kernels-community/gpt-oss-triton-kernels@9d361800edf5e0ceac59b613bac2cf9c50795f03

@@ -31,6 +31,10 @@ case "$WHICH" in
   *) echo "unknown model $WHICH"; exit 1 ;;
 esac
 
+# chat mode keeps reasoning ("thinking") off for every model. Qwen 3.8's chat template turns it on by default,
+# and lm-eval passes the template default unless told otherwise, so Qwen needs it switched off explicitly.
+if [ "$MODE" = "chat" ] && [ "$WHICH" = "qwen38-27b" ]; then EXTRA="$EXTRA,enable_thinking=False"; fi
+
 OFFLINE_ENV="env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1"
 # gpt-oss GPU kernel (kernels-community/gpt-oss-triton-kernels, kernel repo type, version 1 = commit 9d361800) is pre-cached: all models run fully offline
 
