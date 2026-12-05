@@ -1,0 +1,34 @@
+task,model,n_wins,n_questions,property,mean_in_wins,mean_all,p_value
+afrimmlu,gemma2-27b,21,500,correct option length (words),8.476,6.126,0.0984
+afrimmlu,gemma2-27b,21,500,correct option is longest,0.714,0.62,0.4873
+afrimmlu,gemma2-27b,21,500,correct option is shortest,0.333,0.522,0.1216
+afrimmlu,gemma2-27b,21,500,question length (words),15.095,14.978,0.9654
+afrimmlu,gemma2-27b,21,500,negation,0.095,0.06,0.6441
+afrimmlu,qwen38-27b,8,500,correct option length (words),4.75,6.126,0.5698
+afrimmlu,qwen38-27b,8,500,correct option is longest,0.625,0.62,1.0
+afrimmlu,qwen38-27b,8,500,correct option is shortest,0.25,0.522,0.1561
+afrimmlu,qwen38-27b,8,500,question length (words),14.75,14.978,0.9545
+afrimmlu,qwen38-27b,8,500,negation,0.0,0.06,1.0
+afrimmlu,gptoss-20b,0,500,,,,
+afrimmlu,gptoss-20b,0,500,correct option length (words),,6.126,
+afrimmlu,gptoss-20b,0,500,correct option is longest,,0.62,
+afrimmlu,gptoss-20b,0,500,correct option is shortest,,0.522,
+afrimmlu,gptoss-20b,0,500,question length (words),,14.978,
+afrimmlu,gptoss-20b,0,500,negation,,0.06,
+afrimmlu,gptoss-120b,1,500,correct option length (words),4.0,6.126,0.8092
+afrimmlu,gptoss-120b,1,500,correct option is longest,0.0,0.62,0.3814
+afrimmlu,gptoss-120b,1,500,correct option is shortest,0.0,0.522,0.484
+afrimmlu,gptoss-120b,1,500,question length (words),5.0,14.978,0.2116
+afrimmlu,gptoss-120b,1,500,negation,0.0,0.06,1.0
+afrimgsm,gemma2-27b,0,250,,,,
+afrimgsm,gemma2-27b,0,250,problem length (words),,37.732,
+afrimgsm,gemma2-27b,0,250,numbers in problem,,3.128,
+afrimgsm,qwen38-27b,0,250,,,,
+afrimgsm,qwen38-27b,0,250,problem length (words),,37.732,
+afrimgsm,qwen38-27b,0,250,numbers in problem,,3.128,
+afrimgsm,gptoss-20b,0,250,,,,
+afrimgsm,gptoss-20b,0,250,problem length (words),,37.732,
+afrimgsm,gptoss-20b,0,250,numbers in problem,,3.128,
+afrimgsm,gptoss-120b,0,250,,,,
+afrimgsm,gptoss-120b,0,250,problem length (words),,37.732,
+afrimgsm,gptoss-120b,0,250,numbers in problem,,3.128,

@@ -1,0 +1,109 @@
+task,winner,loser,n_wins,n_questions,property,mean_in_wins,mean_all,p_value
+afrimmlu,gemma2-27b,qwen38-27b,63,500,correct option length (words),7.905,6.126,0.0254
+afrimmlu,gemma2-27b,qwen38-27b,63,500,correct option is longest,0.698,0.62,0.2022
+afrimmlu,gemma2-27b,qwen38-27b,63,500,correct option is shortest,0.413,0.522,0.0784
+afrimmlu,gemma2-27b,qwen38-27b,63,500,question length (words),13.952,14.978,0.3855
+afrimmlu,gemma2-27b,qwen38-27b,63,500,negation,0.048,0.06,0.7911
+afrimmlu,gemma2-27b,qwen38-27b,63,500,losing model picked shortest (share of prompts),0.746,0.666,0.0951
+afrimmlu,gemma2-27b,gptoss-20b,104,500,correct option length (words),7.077,6.126,0.1056
+afrimmlu,gemma2-27b,gptoss-20b,104,500,correct option is longest,0.75,0.62,0.0019
+afrimmlu,gemma2-27b,gptoss-20b,104,500,correct option is shortest,0.433,0.522,0.0452
+afrimmlu,gemma2-27b,gptoss-20b,104,500,question length (words),15.144,14.978,0.8476
+afrimmlu,gemma2-27b,gptoss-20b,104,500,negation,0.048,0.06,0.6485
+afrimmlu,gemma2-27b,gptoss-20b,104,500,losing model picked shortest (share of prompts),0.885,0.831,0.0587
+afrimmlu,gemma2-27b,gptoss-120b,112,500,correct option length (words),7.054,6.126,0.1015
+afrimmlu,gemma2-27b,gptoss-120b,112,500,correct option is longest,0.732,0.62,0.006
+afrimmlu,gemma2-27b,gptoss-120b,112,500,correct option is shortest,0.438,0.522,0.0517
+afrimmlu,gemma2-27b,gptoss-120b,112,500,question length (words),15.116,14.978,0.8679
+afrimmlu,gemma2-27b,gptoss-120b,112,500,negation,0.045,0.06,0.5033
+afrimmlu,gemma2-27b,gptoss-120b,112,500,losing model picked shortest (share of prompts),0.904,0.884,0.3569
+afrimmlu,qwen38-27b,gemma2-27b,46,500,correct option length (words),4.435,6.126,0.0721
+afrimmlu,qwen38-27b,gemma2-27b,46,500,correct option is longest,0.63,0.62,1.0
+afrimmlu,qwen38-27b,gemma2-27b,46,500,correct option is shortest,0.652,0.522,0.0869
+afrimmlu,qwen38-27b,gemma2-27b,46,500,question length (words),17.522,14.978,0.0729
+afrimmlu,qwen38-27b,gemma2-27b,46,500,negation,0.152,0.06,0.0166
+afrimmlu,qwen38-27b,gemma2-27b,46,500,losing model picked shortest (share of prompts),0.678,0.562,0.0787
+afrimmlu,qwen38-27b,gptoss-20b,62,500,correct option length (words),5.048,6.126,0.1768
+afrimmlu,qwen38-27b,gptoss-20b,62,500,correct option is longest,0.742,0.62,0.035
+afrimmlu,qwen38-27b,gptoss-20b,62,500,correct option is shortest,0.5,0.522,0.7835
+afrimmlu,qwen38-27b,gptoss-20b,62,500,question length (words),15.823,14.978,0.4798
+afrimmlu,qwen38-27b,gptoss-20b,62,500,negation,0.081,0.06,0.568
+afrimmlu,qwen38-27b,gptoss-20b,62,500,losing model picked shortest (share of prompts),0.803,0.831,0.4633
+afrimmlu,qwen38-27b,gptoss-120b,71,500,correct option length (words),5.239,6.126,0.2352
+afrimmlu,qwen38-27b,gptoss-120b,71,500,correct option is longest,0.732,0.62,0.0443
+afrimmlu,qwen38-27b,gptoss-120b,71,500,correct option is shortest,0.507,0.522,0.7988
+afrimmlu,qwen38-27b,gptoss-120b,71,500,question length (words),16.352,14.978,0.212
+afrimmlu,qwen38-27b,gptoss-120b,71,500,negation,0.042,0.06,0.5992
+afrimmlu,qwen38-27b,gptoss-120b,71,500,losing model picked shortest (share of prompts),0.868,0.884,0.5683
+afrimmlu,gptoss-20b,gemma2-27b,49,500,correct option length (words),3.612,6.126,0.0073
+afrimmlu,gptoss-20b,gemma2-27b,49,500,correct option is longest,0.449,0.62,0.0124
+afrimmlu,gptoss-20b,gemma2-27b,49,500,correct option is shortest,0.816,0.522,0.0001
+afrimmlu,gptoss-20b,gemma2-27b,49,500,question length (words),17.837,14.978,0.0338
+afrimmlu,gptoss-20b,gemma2-27b,49,500,negation,0.082,0.06,0.5232
+afrimmlu,gptoss-20b,gemma2-27b,49,500,losing model picked shortest (share of prompts),0.555,0.562,0.9181
+afrimmlu,gptoss-20b,qwen38-27b,28,500,correct option length (words),4.214,6.126,0.118
+afrimmlu,gptoss-20b,qwen38-27b,28,500,correct option is longest,0.5,0.62,0.238
+afrimmlu,gptoss-20b,qwen38-27b,28,500,correct option is shortest,0.75,0.522,0.02
+afrimmlu,gptoss-20b,qwen38-27b,28,500,question length (words),16.714,14.978,0.3409
+afrimmlu,gptoss-20b,qwen38-27b,28,500,negation,0.036,0.06,0.7161
+afrimmlu,gptoss-20b,qwen38-27b,28,500,losing model picked shortest (share of prompts),0.593,0.666,0.341
+afrimmlu,gptoss-20b,gptoss-120b,30,500,correct option length (words),3.9,6.126,0.0608
+afrimmlu,gptoss-20b,gptoss-120b,30,500,correct option is longest,0.7,0.62,0.4456
+afrimmlu,gptoss-20b,gptoss-120b,30,500,correct option is shortest,0.7,0.522,0.0577
+afrimmlu,gptoss-20b,gptoss-120b,30,500,question length (words),18.8,14.978,0.0321
+afrimmlu,gptoss-20b,gptoss-120b,30,500,negation,0.033,0.06,0.7099
+afrimmlu,gptoss-20b,gptoss-120b,30,500,losing model picked shortest (share of prompts),0.893,0.884,0.8725
+afrimmlu,gptoss-120b,gemma2-27b,46,500,correct option length (words),3.13,6.126,0.0023
+afrimmlu,gptoss-120b,gemma2-27b,46,500,correct option is longest,0.326,0.62,0.0001
+afrimmlu,gptoss-120b,gemma2-27b,46,500,correct option is shortest,0.913,0.522,0.0001
+afrimmlu,gptoss-120b,gemma2-27b,46,500,question length (words),16.022,14.978,0.4619
+afrimmlu,gptoss-120b,gemma2-27b,46,500,negation,0.087,0.06,0.5091
+afrimmlu,gptoss-120b,gemma2-27b,46,500,losing model picked shortest (share of prompts),0.504,0.562,0.3799
+afrimmlu,gptoss-120b,qwen38-27b,28,500,correct option length (words),2.857,6.126,0.008
+afrimmlu,gptoss-120b,qwen38-27b,28,500,correct option is longest,0.321,0.62,0.0013
+afrimmlu,gptoss-120b,qwen38-27b,28,500,correct option is shortest,0.893,0.522,0.0001
+afrimmlu,gptoss-120b,qwen38-27b,28,500,question length (words),15.821,14.978,0.6474
+afrimmlu,gptoss-120b,qwen38-27b,28,500,negation,0.036,0.06,0.72
+afrimmlu,gptoss-120b,qwen38-27b,28,500,losing model picked shortest (share of prompts),0.514,0.666,0.0402
+afrimmlu,gptoss-120b,gptoss-20b,13,500,correct option length (words),3.308,6.126,0.1142
+afrimmlu,gptoss-120b,gptoss-20b,13,500,correct option is longest,0.538,0.62,0.5744
+afrimmlu,gptoss-120b,gptoss-20b,13,500,correct option is shortest,0.846,0.522,0.0199
+afrimmlu,gptoss-120b,gptoss-20b,13,500,question length (words),16.385,14.978,0.6041
+afrimmlu,gptoss-120b,gptoss-20b,13,500,negation,0.154,0.06,0.1786
+afrimmlu,gptoss-120b,gptoss-20b,13,500,losing model picked shortest (share of prompts),0.692,0.831,0.1091
+afrimgsm,gemma2-27b,qwen38-27b,11,250,problem length (words),37.727,37.732,1.0
+afrimgsm,gemma2-27b,qwen38-27b,11,250,numbers in problem,3.364,3.128,0.6473
+afrimgsm,gemma2-27b,qwen38-27b,11,250,tokens per word (losing model),2.705,2.671,0.6904
+afrimgsm,gemma2-27b,gptoss-20b,25,250,problem length (words),36.12,37.732,0.5748
+afrimgsm,gemma2-27b,gptoss-20b,25,250,numbers in problem,3.56,3.128,0.2048
+afrimgsm,gemma2-27b,gptoss-20b,25,250,tokens per word (losing model),2.168,2.222,0.3005
+afrimgsm,gemma2-27b,gptoss-120b,17,250,problem length (words),37.0,37.732,0.839
+afrimgsm,gemma2-27b,gptoss-120b,17,250,numbers in problem,4.0,3.128,0.0354
+afrimgsm,gemma2-27b,gptoss-120b,17,250,tokens per word (losing model),2.215,2.222,0.9152
+afrimgsm,qwen38-27b,gemma2-27b,6,250,problem length (words),30.333,37.732,0.2241
+afrimgsm,qwen38-27b,gemma2-27b,6,250,numbers in problem,3.333,3.128,0.8153
+afrimgsm,qwen38-27b,gemma2-27b,6,250,tokens per word (losing model),2.454,2.581,0.2573
+afrimgsm,qwen38-27b,gptoss-20b,16,250,problem length (words),32.125,37.732,0.1203
+afrimgsm,qwen38-27b,gptoss-20b,16,250,numbers in problem,3.375,3.128,0.5987
+afrimgsm,qwen38-27b,gptoss-20b,16,250,tokens per word (losing model),2.073,2.222,0.0241
+afrimgsm,qwen38-27b,gptoss-120b,6,250,problem length (words),32.5,37.732,0.3879
+afrimgsm,qwen38-27b,gptoss-120b,6,250,numbers in problem,3.5,3.128,0.6327
+afrimgsm,qwen38-27b,gptoss-120b,6,250,tokens per word (losing model),2.179,2.222,0.6883
+afrimgsm,gptoss-20b,gemma2-27b,0,250,problem length (words),,37.732,
+afrimgsm,gptoss-20b,gemma2-27b,0,250,numbers in problem,,3.128,
+afrimgsm,gptoss-20b,gemma2-27b,0,250,tokens per word (losing model),,2.581,
+afrimgsm,gptoss-20b,qwen38-27b,0,250,problem length (words),,37.732,
+afrimgsm,gptoss-20b,qwen38-27b,0,250,numbers in problem,,3.128,
+afrimgsm,gptoss-20b,qwen38-27b,0,250,tokens per word (losing model),,2.671,
+afrimgsm,gptoss-20b,gptoss-120b,0,250,problem length (words),,37.732,
+afrimgsm,gptoss-20b,gptoss-120b,0,250,numbers in problem,,3.128,
+afrimgsm,gptoss-20b,gptoss-120b,0,250,tokens per word (losing model),,2.222,
+afrimgsm,gptoss-120b,gemma2-27b,7,250,problem length (words),28.143,37.732,0.0773
+afrimgsm,gptoss-120b,gemma2-27b,7,250,numbers in problem,2.143,3.128,0.1395
+afrimgsm,gptoss-120b,gemma2-27b,7,250,tokens per word (losing model),2.622,2.581,0.6887
+afrimgsm,gptoss-120b,qwen38-27b,5,250,problem length (words),38.6,37.732,0.9028
+afrimgsm,gptoss-120b,qwen38-27b,5,250,numbers in problem,3.0,3.128,0.8989
+afrimgsm,gptoss-120b,qwen38-27b,5,250,tokens per word (losing model),2.524,2.671,0.2621
+afrimgsm,gptoss-120b,gptoss-20b,16,250,problem length (words),36.188,37.732,0.6815
+afrimgsm,gptoss-120b,gptoss-20b,16,250,numbers in problem,2.25,3.128,0.0326
+afrimgsm,gptoss-120b,gptoss-20b,16,250,tokens per word (losing model),2.042,2.222,0.0063

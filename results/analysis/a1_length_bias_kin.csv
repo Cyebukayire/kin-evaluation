@@ -1,0 +1,5 @@
+model,chose_shortest_pct,gold_is_shortest_pct,chose_longest_pct,gold_is_longest_pct,accuracy_when_gold_shortest,accuracy_when_gold_longest
+gemma2-27b,56.2,52.2,56.5,62.0,41.0,40.5
+gptoss-120b,88.4,52.2,36.4,62.0,37.7,16.3
+gptoss-20b,83.1,52.2,38.5,62.0,38.4,19.0
+qwen38-27b,66.6,52.2,49.0,62.0,43.2,34.3

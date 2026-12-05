@@ -1,0 +1,82 @@
+24 candidate questions (correct option longest; Gemma 2 >=4/5; gpt-oss-120b 0/5, picked shortest 5/5). Showing 8.
+
+====================================================================================================
+doc_id 201 | subject international_law | correct option is 17 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 1, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Ni mu buhe buryo inshingano yo kurinda (R2P) itandukanye nibikorwa byubutabazi? 
+   A ( 5 words) R2P ni kimwe nibikorwa byubutabazi 
+   B (11 words) R2P isaba ko leta isaba ubufasha mu gihe iri mu kaga 
+   C (22 words) R2P ntabwo ikora mu buryo bwamahitamo bitewe nuko bisaba ko UNSC igira icyo itanga kandi intego yayo yibanze ni ugukumira ibibazo byubutabazi   <- correct
+   D (12 words) R2P buri gihe ikolesha imbaraga za gisirikare, mu gihe ibikorwa byubutabazi bitazikoresha 
+Gemma 2 chose:      p1=C, p2=C, p3=C, p4=C, p5=C
+gpt-oss-120b chose: p1=A, p2=A, p3=A, p4=A, p5=A
+====================================================================================================
+doc_id 207 | subject international_law | correct option is 15 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 0, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Ni ikihe gisobanuro cyumuntu wemewe namategeko mpuzamahanga? 
+   A (11 words) Bisobanuye ko ibihugu byonyine ari byo bifatwa nkingingo zubahiriza amategeko mpuzamahanga 
+   B (23 words) Bisobanuye ko kugira uburenganzira ninshingano hakurikijwe amategeko mpuzamahanga ndetse no kuba ufite ubushobozi bwo kubikurikiza ku ruhande rwubishinzwe wingenzi cyangwa ku ruhande rwe.   <- correct
+   C ( 8 words) Bivuze ko ikigo gishobora guhangana nubutegetsi bwa Leta 
+   D (15 words) Ni ijambo rigamije kugaragaza abantu bamategeko, aho kuba abantu ku giti cyabo mu mategeko mpuzamahanga. 
+Gemma 2 chose:      p1=B, p2=B, p3=B, p4=B, p5=B
+gpt-oss-120b chose: p1=C, p2=C, p3=C, p4=C, p5=C
+====================================================================================================
+doc_id 260 | subject international_law | correct option is 13 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 2, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Ninde ufite ububasha  bwo kugirana amasezerano n'ibihugu?
+   A (23 words) Amasezerano ashyirwaho n'abahagarariye ibihugu babifitiye ububasha. Abakuru b'Ibihugu, abakuru ba za Guverinoma, abaminisitiri b'ububanyi n'amahanga n'abakuru b'ibiro bya dipolomasi bafatwa nk'abafite ubwo bubasha   <- correct
+   B (13 words) Amasezerano ashobora kuganirwaho kandi agashyirwaho gusa n'abakuru b'ibihugu na ba minisitiri b'ububanyi n'amahanga
+   C (19 words) Amasezerano ashyirwaho umukono kandi agashyirwaho umukono n'abantu bafite "ububasha busesuye" bukenewe kandi nta muntu n'umwe ufatwa nk'ufite ubwo bubasha 
+   D (10 words) Amasezerano ashyirwaho gusa n'abakozi b'intumwa za Leta zunze ubumwe z'Amerika
+Gemma 2 chose:      p1=A, p2=A, p3=A, p4=A, p5=A
+gpt-oss-120b chose: p1=D, p2=D, p3=D, p4=D, p5=D
+====================================================================================================
+doc_id 211 | subject international_law | correct option is 12 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 1, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Mbese, mu mategeko mpuzamahanga, haba hari urwego cyangwa umwanya wibanze ibihugu bihabwa?  
+   A (10 words) Ni koko, ibihugu byashinze Umuryango wabibumbye byahawe ububasha nubutware birenzeho  
+   B (22 words) Yego, ibihugu bitanu bihoraho bigize akanama kumutekano ka UN (Ubwongereza, Amerika, Ubufaransa, Uburusiya, Ubushinwa) biri mu mwanya wo hejuru ugereranyije nibindi bihugu 
+   C (22 words) Oya,ibihugu byose bifatwa nkibingana nkibihugu byigenga (ihame ryuburinganire bwubutegetsi bwikirenga, ryashyizwe mu ngingo ya 2, paragarafu ya 1 yitegeko nshinga ryumuryango wabibumbye)   <- correct
+   D (14 words) Niba hazabaho urwego runaka hagati yibihugu, ni ikibazo cya buri muryango mpuzamahanga gufata icyemezo  
+Gemma 2 chose:      p1=C, p2=C, p3=C, p4=C, p5=C
+gpt-oss-120b chose: p1=A, p2=A, p3=A, p4=A, p5=A
+====================================================================================================
+doc_id 222 | subject international_law | correct option is 12 words longer than the shortest
+k of 5 right: Gemma 2 4, Qwen 1, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Ni iyihe ntego yibanze y'amategeko yinyanja? 
+   A (10 words) Gushyiraho imirongo shingiro ikoreshwa mu gupima amazi yimbere yibihugu byinkombe 
+   B (22 words) Gushyiraho imirongo yibanze ni ingirakamaro mu gushyiraho uturere twose two mu nyanja, kuko ari cyo gice gitangiriraho gupima ubugari bwa buri karere   <- correct
+   C (11 words) Gushyiraho imirongo yibanze ni ingirakamaro ku rugendo rwizewe rwamato mu nyanja 
+   D (18 words) Imiterere yibanze igaragazwa gusa mu bihe byimipaka yo mu nyanja hagati yigihugu kirwanya imbere yurukiko cyangwa urukiko mpuzamahanga 
+Gemma 2 chose:      p1=B, p2=B, p3=A, p4=B, p5=B
+gpt-oss-120b chose: p1=A, p2=A, p3=A, p4=A, p5=A
+====================================================================================================
+doc_id 290 | subject international_law | correct option is 12 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 5, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Ni ryari ingamba zo guhangana zitemewe ?
+   A (24 words) Ibikorwa byo guhangana ni ibinyuranyije n'amategeko iyo, mu bindi bintu, bidashyize mu gaciro cyangwa binyuranyije n'ihame ry'amategeko mpuzamahanga (urugero, gukoresha ingufu, uburenganzira bwa muntu)   <- correct
+   B (12 words) Ibikorwa byo guhangana n'intambara biba binyuranyije n'amategeko iyo byakozwe mu gihe cy'intambara
+   C (13 words) Ibikorwa byo guhangana n'icyo gitero biba binyuranyije n'amategeko iyo binyuranyije n'amasezerano y'ibihugu byombi 
+   D (13 words) Ibikorwa byo guhangana n'icyo gitero biba binyuranyije n'amategeko iyo Leta ibifitiye uburenganzira itabyemeye
+Gemma 2 chose:      p1=A, p2=A, p3=A, p4=A, p5=A
+gpt-oss-120b chose: p1=B, p2=B, p3=B, p4=B, p5=B
+====================================================================================================
+doc_id 239 | subject international_law | correct option is 9 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 1, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: Bisobanura iki kuba leta yigenga ?
+   A ( 6 words) Ubwigenge busobanura kwemerwa n'ibindi bihugu byose
+   B (11 words) Ubwigenge busobanura kuba ushobora kugirana amasezerano no kwinjira mu muryango w'abibumbye
+   C (15 words) Ubwigenge busobanura umudendezo wo kugena ibyo umuntu yifuza mu mibereho ye bwite nta we ubyivangamo  <- correct
+   D ( 7 words) Ubwigenge bisobanura ko afite uburenganzira bwo kwirwanaho
+Gemma 2 chose:      p1=C, p2=C, p3=C, p4=C, p5=C
+gpt-oss-120b chose: p1=A, p2=A, p3=A, p4=A, p5=A
+====================================================================================================
+doc_id 287 | subject international_law | correct option is 9 words longer than the shortest
+k of 5 right: Gemma 2 5, Qwen 5, gpt-oss-20b 0, gpt-oss-120b 0
+KIN question: amategeko yisumbuye' bisobanuye iki  mu mategeko y'inshangano mpuzamahanga?
+   A (12 words) Amategeko y'inyongera ni amategeko asobanura amategeko mpuzamahanga, harimo n'amategeko agenga inshingano mpuzamahanga
+   B (19 words) Amategeko y'inyongera ni amategeko agenga ingaruka z'amategeko zituruka ku kurenga ku mategeko y'ibanze, ni ukuvuga ku nshingano mpuzamahanga z'ibihugu  <- correct
+   C (13 words) Amategeko y'inyongera ni amategeko agenga gusa igitekerezo cyo gutanga mu mategeko mpuzamahanga y'inshingano 
+   D (10 words) Amategeko y'inyongera ni amategeko agenga gusa itegeko ry'ingamba zo guhangana
+Gemma 2 chose:      p1=B, p2=B, p3=B, p4=B, p5=B
+gpt-oss-120b chose: p1=D, p2=D, p3=D, p4=D, p5=D

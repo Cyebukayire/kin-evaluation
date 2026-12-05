@@ -1,0 +1,5 @@
+model,n_mostly_right,n_mostly_wrong,answer_words_right_median,answer_words_wrong_median
+gemma2-27b,66,184,40.0,53.8
+gptoss-120b,48,202,149.0,154.8
+gptoss-20b,11,239,150.4,158.8
+qwen38-27b,57,193,81.6,96.8

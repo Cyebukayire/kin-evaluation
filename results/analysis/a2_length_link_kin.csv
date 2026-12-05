@@ -1,0 +1,13 @@
+winner,loser,n_wins,pct_wins_correct_longest,pct_all_correct_longest,p_value,p_holm,pct_wins_loser_picked_shortest_4of5,pct_all_loser_picked_shortest_4of5
+gemma2-27b,qwen38-27b,63,69.8,62.0,0.206,1.0,69.8,59.6
+gemma2-27b,gptoss-20b,104,75.0,62.0,0.0021,0.021,86.5,79.8
+gemma2-27b,gptoss-120b,112,73.2,62.0,0.0066,0.0594,92.9,88.4
+qwen38-27b,gemma2-27b,46,63.0,62.0,1.0,1.0,65.2,52.6
+qwen38-27b,gptoss-20b,62,74.2,62.0,0.0357,0.2499,77.4,79.8
+qwen38-27b,gptoss-120b,71,73.2,62.0,0.0507,0.3042,87.3,88.4
+gptoss-20b,gemma2-27b,49,44.9,62.0,0.0125,0.1,53.1,52.6
+gptoss-20b,qwen38-27b,28,50.0,62.0,0.2343,1.0,50.0,59.6
+gptoss-20b,gptoss-120b,30,70.0,62.0,0.4313,1.0,90.0,88.4
+gptoss-120b,gemma2-27b,46,32.6,62.0,0.0001,0.0012,47.8,52.6
+gptoss-120b,qwen38-27b,28,32.1,62.0,0.0012,0.0132,42.9,59.6
+gptoss-120b,gptoss-20b,13,53.8,62.0,0.5725,1.0,69.2,79.8
