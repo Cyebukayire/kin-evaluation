@@ -1,0 +1,8 @@
+accelerate==1.15.0
+kernels==0.17.2
+lm_eval==0.4.13
+torch==2.14.1+cu130
+transformers==5.22.2
+retrieval_file=results/retrieval/kinyacolbert/afrimmlu_kin.jsonl sha256=656cad9975ae4f60 k=1 skip= header=Context (use only if it is relevant to the question):
+git_commit=e803e21509c3348cca36a408e77d39d6a9ea45f4
+gpt_oss_kernel=kernels-community/gpt-oss-triton-kernels@9d361800edf5e0ceac59b613bac2cf9c50795f03

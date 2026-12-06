@@ -43,7 +43,9 @@ def _context(doc) -> str:
     if passages is None:
         raise KeyError(f"no retrieved passages for question: {doc['question'][:80]!r}")
     lines = [f"[{i}] {p['title']}: {p['text']}" for i, p in enumerate(passages[:k], start=1)]
-    return "Context:\n" + "\n".join(lines) + "\n\n"
+    # return "Context:\n" + "\n".join(lines) + "\n\n"
+    header = os.environ.get("RAG_HEADER", "Context:")
+    return header + "\n" + "\n".join(lines) + "\n\n"
 
 
 def process_docs(dataset):

@@ -54,6 +54,7 @@ if [ -n "$RETRIEVER" ]; then
   [ -f "$AFRIMMLU_RAG_FILE" ] || { echo "missing $AFRIMMLU_RAG_FILE"; exit 1; }
   RUN=$RETRIEVER-k$RAG_K
   if [ -n "$RAG_SKIP_SUBJECTS" ]; then RUN=$RUN-skip-$(echo "$RAG_SKIP_SUBJECTS" | tr ',' '+'); fi
+  if [ -n "$RAG_TAG" ]; then RUN=$RUN-$RAG_TAG; fi
   if [ -n "$LIMIT" ]; then OUT=results/raw/smoke/rag/$RUN/$WHICH/$MODE$SUFFIX; else OUT=results/raw/rag/$RUN/$WHICH/$MODE$SUFFIX; fi
   INCLUDE_FLAG="--include_path tasks"
 fi
@@ -90,7 +91,7 @@ lm_eval \
 
 pip freeze | grep -iE "^(lm.eval|transformers|torch|accelerate|kernels)==" > "$OUT/versions.txt" || true
 if [ -n "$RETRIEVER" ]; then
-  echo "retrieval_file=$AFRIMMLU_RAG_FILE sha256=$(sha256sum "$AFRIMMLU_RAG_FILE" | cut -c1-16) k=$RAG_K skip=$RAG_SKIP_SUBJECTS" >> "$OUT/versions.txt"
+  echo "retrieval_file=$AFRIMMLU_RAG_FILE sha256=$(sha256sum "$AFRIMMLU_RAG_FILE" | cut -c1-16) k=$RAG_K skip=$RAG_SKIP_SUBJECTS header=${RAG_HEADER:-Context:}" >> "$OUT/versions.txt"
 fi
 gzip -f "$OUT"/*/samples_*.jsonl     # per-question answers, compressed (committed for closed-book runs)
 if [ -n "$RETRIEVER" ]; then

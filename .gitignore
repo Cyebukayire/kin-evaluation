@@ -25,3 +25,6 @@ configs/paths.local.env
 configs/paths.local.env
 configs/paths.local.env
 configs/paths.local.env
+results/readable/
+results/analysis/compare_*
+results/analysis/*examples*.txt
