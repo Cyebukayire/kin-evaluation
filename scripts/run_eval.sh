@@ -54,7 +54,7 @@ if [ -n "$RETRIEVER" ]; then
   [ -f "$AFRIMMLU_RAG_FILE" ] || { echo "missing $AFRIMMLU_RAG_FILE"; exit 1; }
   RUN=$RETRIEVER-k$RAG_K
   if [ -n "$RAG_SKIP_SUBJECTS" ]; then RUN=$RUN-skip-$(echo "$RAG_SKIP_SUBJECTS" | tr ',' '+'); fi
-  if [ -n "$RAG_TAG" ]; then RUN=$RUN-$RAG_TAG; fi
+  if [ -n "${RAG_TAG:-}" ]; then RUN=$RUN-$RAG_TAG; fi
   if [ -n "$LIMIT" ]; then OUT=results/raw/smoke/rag/$RUN/$WHICH/$MODE$SUFFIX; else OUT=results/raw/rag/$RUN/$WHICH/$MODE$SUFFIX; fi
   INCLUDE_FLAG="--include_path tasks"
 fi
