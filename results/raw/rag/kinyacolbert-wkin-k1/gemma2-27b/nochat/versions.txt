@@ -1,0 +1,7 @@
+accelerate==1.15.0
+kernels==0.17.2
+lm_eval==0.4.13
+torch==2.14.1+cu130
+transformers==5.22.2
+retrieval_file=results/retrieval/kinyacolbert-wkin/afrimmlu_kin.jsonl sha256=ce5afe05008a612e k=1 skip= header=Context:
+git_commit=c1baf16e104a32c6b7f1e70d0235ede51e7f0b1e
