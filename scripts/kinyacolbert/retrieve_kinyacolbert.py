@@ -1,4 +1,5 @@
-"""KinyaColBERT retrieval for Algorithm 2: top passages for every AfriMMLU question (test + validation).
+"""KinyaColBERT retrieval for Algorithm 2: top passages for every AfriMMLU question (test + validation),
+or every AfriMGSM question (--queries afrimgsm --splits test).
 
 Thin wrapper around the authors' code (DeepKIN-AgAI, scripts/eval/colbert/agai_eval_kinya_col_bert_mrr.py).
 Model loading, trim(508), get_colbert_embeddings, the mean/std standardization, L2 normalization,
@@ -10,10 +11,12 @@ pairwise_score and the division by Q.size(1) are theirs. Two changes are for spe
      stops if the two disagree.
 
 Output: the same format as retrieve_bm25.py (one line per question, one passage per article), which the
-retrieval-augmented lm-eval task (tasks/afrimmlu_rag) reads.
+retrieval-augmented lm-eval tasks (tasks/afrimmlu_rag, tasks/afrimgsm_rag) read.
 
     python scripts/kinyacolbert/retrieve_kinyacolbert.py results/retrieval/kinyacolbert/afrimmlu_kin.jsonl
     python scripts/kinyacolbert/retrieve_kinyacolbert.py results/retrieval/kinyacolbert/smoke_5q.jsonl --limit 5
+    python scripts/kinyacolbert/retrieve_kinyacolbert.py results/retrieval/kinyacolbert/afrimgsm_kin.jsonl \
+        --queries afrimgsm --splits test      # needs export_afrimgsm_queries.py + MorphoKIN parse first
 """
 from __future__ import annotations
 
@@ -43,6 +46,8 @@ def main() -> None:
     ap.add_argument("--work-dir", default=None, help="folder with the id and parsed text files (default: KCB_WORK_DIR)")
     ap.add_argument("--passages", default=None, help="passages.jsonl from build_corpus.py (default: CORPUS_DIR/passages.jsonl)")
     ap.add_argument("--ckpt", default=None, help="model file (default: KINYACOLBERT_CKPT)")
+    ap.add_argument("--queries", choices=["afrimmlu", "afrimgsm"], default="afrimmlu",
+                    help="question set (default afrimmlu; afrimgsm reads afrimgsm_queries.jsonl from the work dir)")
     ap.add_argument("--splits", nargs="+", default=["test", "validation"])
     ap.add_argument("--keep", type=int, default=10, help="passages stored per question")
     ap.add_argument("--limit", type=int, default=None, help="score only the first N questions (smoke test)")
@@ -71,8 +76,8 @@ def main() -> None:
     files = {
         "passage_id": work / "corpus_passage_id.txt",
         "passage_text": work / "parsed_corpus_passage_text.txt",
-        "query_id": work / "afrimmlu_query_id.txt",
-        "query_text": work / "parsed_afrimmlu_query_text.txt",
+        "query_id": work / f"{args.queries}_query_id.txt",
+        "query_text": work / f"parsed_{args.queries}_query_text.txt",
     }
     t0 = time.time()
 
@@ -90,10 +95,19 @@ def main() -> None:
     assert not missing, f"{len(missing)} passage ids not in {passages_file}, e.g. {missing[:3]}"
 
     questions = []  # (query id, split, lm-eval question), in export order
-    for split in args.splits:
-        for i, q in enumerate(load("afrimmlu", split)):
-            questions.append((f"afrimmlu-kin-{split}-{i}", split, q))
-    assert {x[0] for x in questions} == set(qids), "AfriMMLU questions do not match afrimmlu_query_id.txt"
+    if args.queries == "afrimmlu":
+        for split in args.splits:
+            for i, q in enumerate(load("afrimmlu", split)):
+                questions.append((f"afrimmlu-kin-{split}-{i}", split, q))
+    else:  # AfriMGSM: the questions export_afrimgsm_queries.py wrote (same text lm-eval reads)
+        files["queries_jsonl"] = work / "afrimgsm_queries.jsonl"
+        for line in open(files["queries_jsonl"], encoding="utf-8"):
+            if line.strip():
+                r = json.loads(line)
+                if r["split"] in args.splits:
+                    questions.append((r["id"], r["split"], {"question": r["question"], "id": r["id"], "meta": {}}))
+    assert {x[0] for x in questions} == set(qids), \
+        f"{args.queries} questions do not match {files['query_id'].name} (check --splits)"
     print(f"Got: {len(qids)} queries, {len(pids)} passages", flush=True)
 
     # --- model: their lines 34-38 ------------------------------------------------------------------------
@@ -201,6 +215,7 @@ def main() -> None:
     record = {
         "output": str(out.relative_to(REPO)) if out.is_relative_to(REPO) else str(out),
         "output_sha256": sha256(out),
+        "queries": args.queries, "splits": args.splits,
         "questions_written": len(todo), "keep": args.keep, "limit": args.limit, "chunk": args.chunk,
         "similarity_metric": metric, "colbert_embedding_dim": margs.colbert_embedding_dim,
         "check_max_abs_diff_vs_authors_loop": check,
@@ -214,4 +229,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    

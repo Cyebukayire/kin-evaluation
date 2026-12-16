@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc}
+\toprule
+Model & AfriMMLU kin & AfriMMLU eng & AfriMGSM kin & AfriMGSM eng \\
+\midrule
+Gemma 2 27B & 40.2 / 38.2$^{\mathrm{n}}$ & 75.4 / 73.3$^{\mathrm{n}}$ & 36.0 / 27.6$^{\mathrm{c}}$ & 84.0 / 70.8$^{\mathrm{c}}$ \\
+Gemma 4 31B & 44.2 / 41.4$^{\mathrm{n}}$ & 69.6 / 62.0$^{\mathrm{c}}$ & 40.4 / 36.3$^{\mathrm{c}}$ & 78.8 / 70.1$^{\mathrm{c}}$ \\
+Qwen 3.8 27B & 44.8 / 39.7$^{\mathrm{c}}$ & 72.6 / 69.3$^{\mathrm{c}}$ & 34.0 / 25.9$^{\mathrm{n}}$ & 61.2 / 52.3$^{\mathrm{n}}$ \\
+gpt-oss-20b & 25.6 / 24.7$^{\mathrm{n}}$ & 44.0 / 42.0$^{\mathrm{n}}$ & 31.6 / 24.9$^{\mathrm{c}}$ & 86.0 / 71.8$^{\mathrm{c}}$ \\
+gpt-oss-120b & 27.4 / 25.0$^{\mathrm{c}}$ & 37.0 / 36.6$^{\mathrm{c}}$ & 42.4 / 29.4$^{\mathrm{c}}$ & 89.6 / 72.1$^{\mathrm{c}}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Accuracy (\%) of each model in its better prompt format, best / mean over five prompts. Format chosen by the mean: $^\mathrm{n}$ nochat (raw IrokoBench prompt), $^\mathrm{c}$ chat template.}
+\label{tab:best-format}
+\end{table}

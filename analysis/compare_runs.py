@@ -53,9 +53,15 @@ def load(folder: str, task: str) -> dict[str, dict[int, dict]]:
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             for line in fh:
                 s = json.loads(line)
+                if "exact_match" in s and s.get("filter") not in (None, "flexible-extract"):
+                    continue  # AfriMGSM logs one line per filter: keep IrokoBench's flexible-extract score
                 pairs = args_list(s)
-                lls = [first_ll(r) for r in s.get("resps", [])]
-                pick = max(range(len(lls)), key=lls.__getitem__) if lls else None
+                if "acc" in s:  # multiple choice: the pick is the option with the highest log-likelihood
+                    lls = [first_ll(r) for r in s.get("resps", [])]
+                    pick = max(range(len(lls)), key=lls.__getitem__) if lls else None
+                else:           # generation (AfriMGSM): no options; keep the extracted answer instead
+                    fr = s.get("filtered_resps") or [""]
+                    pick = str(fr[0] if not isinstance(fr[0], list) else fr[0][0])
                 doc = s.get("doc", {})
                 runs[p][s["doc_id"]] = {"right": bool(s.get("acc", s.get("exact_match", 0))), "pick": pick,
                                         "gold": s.get("target"), "input": pairs[0][0] if pairs else "",
@@ -136,7 +142,13 @@ def main() -> None:
             r, b = rag[p0][i], base[p0][i]
             gold = int(r["gold"]) if str(r["gold"]).isdigit() else r["gold"]
             lines += ["=" * 100, f"doc_id {i} | {subj[i]} | right on k of {n} prompts: base {kb[i]}, rag {kr[i]}",
-                      f"QUESTION: {question(r['input'])}", f"PASSAGE: {passage(r['input'])}", "OPTIONS:"]
+                      f"QUESTION: {question(r['input'])}", f"PASSAGE: {passage(r['input'])}"]
+            if isinstance(r["pick"], str):  # AfriMGSM: generated answers, no options
+                lines.append(f"GOLD: {r['gold']} | rag answer: {r['pick']} | base answer: {b['pick']}")
+                lines.append(f"(answers shown for prompt {p0})")
+                lines.append("")
+                continue
+            lines.append("OPTIONS:")
             for j, o in enumerate(r["options"]):
                 tags = (" <- gold" if j == gold else "") + (" <- rag pick" if j == r["pick"] else "") + \
                        (" <- base pick" if j == b["pick"] else "")

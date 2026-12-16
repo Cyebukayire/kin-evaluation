@@ -11,6 +11,9 @@
 # Retrieval-augmented AfriMMLU (Algorithm 2): set RETRIEVER (and optionally RAG_K, RAG_SKIP_SUBJECTS):
 #   RETRIEVER=bm25 RAG_K=3 sbatch slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat
 # reads results/retrieval/$RETRIEVER/afrimmlu_kin.jsonl and writes results/raw/rag/$RETRIEVER-k$RAG_K/...
+# Retrieval-augmented AfriMGSM: add RAG_BENCH=afrimgsm; reads results/retrieval/$RETRIEVER/afrimgsm_kin.jsonl and
+# writes results/raw/rag/$RETRIEVER-k$RAG_K/afrimgsm/... (task: tasks/afrimgsm_rag)
+#   RETRIEVER=kinyacolbert-wkin RAG_K=1 RAG_BENCH=afrimgsm sbatch slurm/run.sbatch scripts/run_eval.sh gemma2-27b nochat
 
 set -euo pipefail
 {
@@ -48,14 +51,18 @@ fi
 RETRIEVER=${RETRIEVER:-}
 INCLUDE_FLAG=""
 if [ -n "$RETRIEVER" ]; then
-  export AFRIMMLU_RAG_FILE=results/retrieval/$RETRIEVER/afrimmlu_${EVAL_LANG}.jsonl
+  RAG_BENCH=${RAG_BENCH:-afrimmlu}      # afrimmlu (default) or afrimgsm
+  case "$RAG_BENCH" in afrimmlu|afrimgsm) ;; *) echo "unknown RAG_BENCH $RAG_BENCH"; exit 1 ;; esac
+  RAG_FILE=results/retrieval/$RETRIEVER/${RAG_BENCH}_${EVAL_LANG}.jsonl
+  if [ "$RAG_BENCH" = afrimgsm ]; then export AFRIMGSM_RAG_FILE=$RAG_FILE; else export AFRIMMLU_RAG_FILE=$RAG_FILE; fi
   export RAG_K=${RAG_K:-3}
   export RAG_SKIP_SUBJECTS=${RAG_SKIP_SUBJECTS:-}
-  [ -f "$AFRIMMLU_RAG_FILE" ] || { echo "missing $AFRIMMLU_RAG_FILE"; exit 1; }
+  [ -f "$RAG_FILE" ] || { echo "missing $RAG_FILE"; exit 1; }
   RUN=$RETRIEVER-k$RAG_K
   if [ -n "$RAG_SKIP_SUBJECTS" ]; then RUN=$RUN-skip-$(echo "$RAG_SKIP_SUBJECTS" | tr ',' '+'); fi
   if [ -n "${RAG_TAG:-}" ]; then RUN=$RUN-$RAG_TAG; fi
-  if [ -n "$LIMIT" ]; then OUT=results/raw/smoke/rag/$RUN/$WHICH/$MODE$SUFFIX; else OUT=results/raw/rag/$RUN/$WHICH/$MODE$SUFFIX; fi
+  BENCH_DIR=""; [ "$RAG_BENCH" = afrimgsm ] && BENCH_DIR=afrimgsm/   # AfriMMLU keeps its original folders
+  if [ -n "$LIMIT" ]; then OUT=results/raw/smoke/rag/$RUN/$BENCH_DIR$WHICH/$MODE$SUFFIX; else OUT=results/raw/rag/$RUN/$BENCH_DIR$WHICH/$MODE$SUFFIX; fi
   INCLUDE_FLAG="--include_path tasks"
 fi
 echo "run: model=$WHICH mode=$MODE lang=$EVAL_LANG limit=${LIMIT:-none} retriever=${RETRIEVER:-none} k=${RAG_K:-} out=$OUT"
@@ -74,7 +81,7 @@ CHAT_FLAG=""
 [ "$MODE" = "chat" ] && CHAT_FLAG="--apply_chat_template"
 
 TASKS=$(echo afrimmlu_direct_${EVAL_LANG}_prompt_{1..5} afrimgsm_${EVAL_LANG}_prompt_{1..5} | tr ' ' ',')
-if [ -n "$RETRIEVER" ]; then TASKS=$(echo afrimmlu_rag_${EVAL_LANG}_prompt_{1..5} | tr ' ' ','); fi
+if [ -n "$RETRIEVER" ]; then TASKS=$(echo ${RAG_BENCH}_rag_${EVAL_LANG}_prompt_{1..5} | tr ' ' ','); fi
 
 $OFFLINE_ENV \
 lm_eval \
@@ -91,7 +98,7 @@ lm_eval \
 
 pip freeze | grep -iE "^(lm.eval|transformers|torch|accelerate|kernels)==" > "$OUT/versions.txt" || true
 if [ -n "$RETRIEVER" ]; then
-  echo "retrieval_file=$AFRIMMLU_RAG_FILE sha256=$(sha256sum "$AFRIMMLU_RAG_FILE" | cut -c1-16) k=$RAG_K skip=$RAG_SKIP_SUBJECTS header=${RAG_HEADER:-Context:}" >> "$OUT/versions.txt"
+  echo "retrieval_file=$RAG_FILE sha256=$(sha256sum "$RAG_FILE" | cut -c1-16) bench=$RAG_BENCH k=$RAG_K skip=$RAG_SKIP_SUBJECTS header=${RAG_HEADER:-Context:}" >> "$OUT/versions.txt"
 fi
 gzip -f "$OUT"/*/samples_*.jsonl     # per-question answers, compressed (committed for closed-book runs)
 if [ -n "$RETRIEVER" ]; then

@@ -1,0 +1,36 @@
+# Retrieval-augmented AfriMGSM (Algorithm 2). Identical to IrokoBench's afrimgsm_kin_prompt_N in lm-eval 0.4.13
+# (lm_eval/tasks/afrimgsm/direct/prompt_N: same data, prompts, generation settings, filters and scoring), except that
+# retrieved passages are placed before "Question:". Passages come from the file named by AFRIMGSM_RAG_FILE;
+# RAG_K sets how many are used (default 3).
+dataset_path: masakhane/afrimgsm
+dataset_name: kin
+output_type: generate_until
+test_split: test
+process_docs: !function utils.process_docs
+doc_to_target: '{% if answer is not none %}{{answer[21:]}}{% else %}{{answer_number|string}}{% endif %}'
+target_delimiter: ""
+generation_kwargs:
+  do_sample: false
+  until:
+  - 'Question:'
+  - </s>
+  - <|im_end|>
+filter_list:
+  - name: remove_whitespace
+    filter:
+      - function: remove_whitespace
+      - function: take_first
+  - filter:
+    - function: regex
+      group_select: -1
+      regex_pattern: (-?[$0-9.,]{2,})|(-?[0-9]+)
+    - function: take_first
+    name: flexible-extract
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 2.0
