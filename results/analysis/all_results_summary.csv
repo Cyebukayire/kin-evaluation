@@ -43,9 +43,15 @@ rag/bm25-k1,gemma2-27b,nochat,kin,AfriMMLU,rag,5,500,39.0,35.8,1.9,39.0 34.8 34.
 rag/bm25-k1-skip-elementary_mathematics,gemma2-27b,nochat,kin,AfriMMLU,rag,5,500,38.4,35.8,1.9,38.4 35.4 33.6 34.6 36.8
 rag/bm25-k3,gemma2-27b,nochat,kin,AfriMMLU,rag,5,500,39.4,36.8,1.7,39.4 36.8 36.0 37.0 34.8
 rag/bm25-k3-skip-elementary_mathematics,gemma2-27b,nochat,kin,AfriMMLU,rag,5,500,38.8,36.7,1.2,38.8 36.0 36.0 36.4 36.4
+rag/kinyacolbert-k1,gemma2-27b,chat,kin,AfriMGSM,rag,5,250,36.0,30.2,9.6,34.0 32.0 36.0 13.2 35.6
+rag/kinyacolbert-k1,gemma2-27b,chat,kin,AfriMMLU,rag,5,500,35.0,33.1,1.5,35.0 31.8 33.4 31.4 34.0
+rag/kinyacolbert-k1,gemma2-27b,nochat,kin,AfriMGSM,rag,5,250,34.4,29.9,4.6,34.4 29.6 34.0 23.2 28.4
 rag/kinyacolbert-k1,gemma2-27b,nochat,kin,AfriMMLU,rag,5,500,39.0,36.2,1.6,39.0 35.8 35.8 35.2 35.4
+rag/kinyacolbert-k1,gptoss-120b,chat,kin,AfriMMLU,rag,5,500,25.2,24.4,0.7,23.4 24.2 25.2 24.8 24.2
 rag/kinyacolbert-k1,gptoss-120b,nochat,kin,AfriMMLU,rag,5,500,23.6,22.6,1.0,23.6 22.4 23.6 22.4 21.2
+rag/kinyacolbert-k1,gptoss-20b,chat,kin,AfriMMLU,rag,5,500,24.4,22.8,1.0,21.8 22.4 22.4 24.4 22.8
 rag/kinyacolbert-k1,gptoss-20b,nochat,kin,AfriMMLU,rag,5,500,25.8,24.9,0.9,24.8 23.4 25.4 25.2 25.8
+rag/kinyacolbert-k1,qwen38-27b,chat,kin,AfriMMLU,rag,5,500,42.6,37.9,3.8,36.8 37.0 42.6 32.6 40.4
 rag/kinyacolbert-k1,qwen38-27b,nochat,kin,AfriMMLU,rag,5,500,34.0,32.8,1.3,34.0 30.8 32.6 34.0 32.6
 rag/kinyacolbert-k1-relevance,gemma2-27b,nochat,kin,AfriMMLU,rag,5,500,39.8,37.6,1.6,39.8 38.6 37.4 36.6 35.8
 rag/kinyacolbert-k1-relevance,gptoss-120b,nochat,kin,AfriMMLU,rag,5,500,23.4,21.8,0.9,23.4 21.0 21.8 21.6 21.4

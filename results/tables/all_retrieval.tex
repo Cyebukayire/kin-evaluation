@@ -1,23 +1,22 @@
 \begin{table*}[t]
 \centering\small
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lcccc}
+\begin{tabular}{lcccccc}
 \toprule
-Model, format & none & BM25 k=1 & KinyaColBERT (agri.) k=1 & KinyaColBERT (W-Kin) k=1 \\
+ & \multicolumn{4}{c}{AfriMMLU} & \multicolumn{2}{c}{AfriMGSM} \\
+Model, format & none & BM25 k=1 & KinyaColBERT (agri.) k=1 & KinyaColBERT (W-Kin) k=1 & none & KinyaColBERT (agri.) k=1 \\
 \midrule
-Gemma 2 27B, nochat & 40.2 / 38.2 & 39.0 / 35.8 & 39.0 / 36.2 & 38.8 / 36.8 \\
-Gemma 2 27B, chat & 35.4 / 33.6 & -- & -- & 35.0 / 33.2 \\
-Gemma 4 31B, nochat & 44.2 / 41.4 & -- & -- & -- \\
-Gemma 4 31B, chat & 42.0 / 38.9 & -- & -- & -- \\
-Qwen 3.8 27B, nochat & 37.0 / 34.6 & -- & 34.0 / 32.8 & 39.6 / 34.7 \\
-Qwen 3.8 27B, chat & 44.8 / 39.7 & -- & -- & 43.6 / 39.3 \\
-gpt-oss-20b, nochat & 25.6 / 24.7 & -- & 25.8 / 24.9 & 27.2 / 25.0 \\
-gpt-oss-20b, chat & 24.4 / 23.3 & -- & -- & 23.8 / 23.2 \\
-gpt-oss-120b, nochat & 28.0 / 22.4 & -- & 23.6 / 22.6 & 24.0 / 22.0 \\
-gpt-oss-120b, chat & 27.4 / 25.0 & -- & -- & 24.8 / 24.0 \\
+Gemma 2 27B, nochat & 40.2 / 38.2 & 39.0 / 35.8 & 39.0 / 36.2 & 38.8 / 36.8 & 35.2 / 26.3 & 34.4 / 29.9 \\
+Gemma 2 27B, chat & 35.4 / 33.6 & -- & 35.0 / 33.1 & 35.0 / 33.2 & 36.0 / 27.6 & 36.0 / 30.2 \\
+Qwen 3.8 27B, nochat & 37.0 / 34.6 & -- & 34.0 / 32.8 & 39.6 / 34.7 & 34.0 / 25.9 & -- \\
+Qwen 3.8 27B, chat & 44.8 / 39.7 & -- & 42.6 / 37.9 & 43.6 / 39.3 & 27.6 / 21.2 & -- \\
+gpt-oss-20b, nochat & 25.6 / 24.7 & -- & 25.8 / 24.9 & 27.2 / 25.0 & 15.6 / 11.5 & -- \\
+gpt-oss-20b, chat & 24.4 / 23.3 & -- & 24.4 / 22.8 & 23.8 / 23.2 & 31.6 / 24.9 & -- \\
+gpt-oss-120b, nochat & 28.0 / 22.4 & -- & 23.6 / 22.6 & 24.0 / 22.0 & 26.8 / 22.7 & -- \\
+gpt-oss-120b, chat & 27.4 / 25.0 & -- & 25.2 / 24.4 & 24.8 / 24.0 & 42.4 / 29.4 & -- \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{AfriMMLU (Kinyarwanda) with retrieved passages, best / mean over five prompts (\%).}
+\caption{Kinyarwanda with retrieved passages, best / mean over five prompts (\%).}
 \label{tab:all-retrieval}
 \end{table*}
