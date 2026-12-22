@@ -1,0 +1,11 @@
+
+afrimmlu (kin), metric = acc,none
+
+afrimgsm (kin), metric = exact_match,flexible-extract
+  prompt 1:  33.6
+  prompt 2:  34.0
+  prompt 3:  36.0
+  prompt 4:  11.6
+  prompt 5:  34.8
+  best      :  36.0 (prompt 3)
+  mean ± sd :  30.0 ± 10.3
